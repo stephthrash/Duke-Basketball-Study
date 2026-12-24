@@ -42,7 +42,8 @@ export function home() {
   const only = store.scope.only || '';
   const best = store.times.find(t => t.who === store.who);
   const days = Math.round((new Date(2027, 0, 6) - new Date().setHours(0, 0, 0, 0)) / 864e5);
-  const when = days > 1 ? `The test is January 6, ${days} days away.` : days === 1 ? 'The test is tomorrow, January 6.' : days === 0 ? 'The test is today.' : 'The test was January 6, 2027.';
+  const left = days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : 'Done';
+  const when = days < 0 ? 'The test was January 6, 2027.' : 'The test is Wednesday, January 6.';
 
   const groups = db.groups.map(g => {
     const own = sets.filter(s => s.group === g);
@@ -59,7 +60,7 @@ export function home() {
   const radio = (v, label) => `<label class="opt"><input type="radio" name="only" id="only-${v || 'all'}" value="${v}"${only === v ? ' checked' : ''}><span>${label}</span></label>`;
 
   show(`<section class="hero">
-    <div class="pitch"><h1>Know this Duke team cold.</h1>
+    <div class="pitch"><h1>Count Down to Test <strong>${left}</strong></h1>
       <p>${esc(when)} ${who && !store.scope.whole ? `These are the parts ${esc(who.name)} is covering.` : 'This is the whole study guide.'}</p>
       ${cards.length ? `<a class="btn main" href="#learn">Start learning ${plural(cards.length, 'card')}</a>` : '<p>No cards match. Change the filters below.</p>'}</div>
     <figure class="floor">${court(cards)}<figcaption>${made} of ${plural(cards.length, 'card')} made. Each dot is a card. It fills in once you’ve learned it.</figcaption></figure>

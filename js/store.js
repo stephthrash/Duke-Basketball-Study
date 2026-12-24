@@ -1,6 +1,6 @@
-// Everything saved in this browser: who is studying, progress, stars, best times and local edits.
+// Everything saved in this browser: who is studying, progress, stars, best times, checked facts and local edits.
 const KEY = 'tent-study-v1';
-const blank = () => ({ who: 'all', scope: {}, people: {}, times: [], edits: {}, added: [], draft: '' });
+const blank = () => ({ who: 'all', scope: {}, people: {}, times: [], edits: {}, was: {}, added: [], checks: {}, remarks: {}, topicNotes: {}, draft: '' });
 
 let state = blank();
 try {

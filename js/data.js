@@ -9,6 +9,9 @@ const get = async name => {
 
 export const db = {};
 
+/** A card's question and answer as one string, to tell when either has changed. */
+export const wording = c => `${c.q} ${[c.a].flat().join('; ')}`;
+
 export async function load() {
   const names = ['cards', 'sets', 'games', 'people', 'sources', 'gaps'];
   const files = await Promise.all(names.map(get));
@@ -21,6 +24,12 @@ export async function load() {
 
 /** Published cards plus this browser's edits. */
 export function merge() {
+  // Once the published card changes, an edit made against the old wording has done its job.
+  for (const c of db.published) {
+    if (store.was[c.id] && store.was[c.id] !== wording(c)) {
+      delete store.was[c.id]; delete store.edits[c.id]; delete store.remarks[c.id];
+    }
+  }
   db.cards = db.published
     .filter(c => !store.edits[c.id]?.gone)
     .map(c => ({ ...c, ...store.edits[c.id] }))

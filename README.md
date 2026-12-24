@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. Nothing to install and no build step.
 ## Put it online with GitHub Pages
 
 Settings > Pages > Source: "Deploy from a branch" > Branch: `main`, folder `/ (root)` > Save.
-The site appears at `https://stephthrash.github.io/duke-basketball-study/` within a few minutes.
+The site appears at `https://stephthrash.github.io/Duke-Basketball-Study/` within a few minutes.
 Free GitHub accounts need the repository to be public for Pages, which also makes everything in `data/` public.
 
 ## Run it on your computer
@@ -19,9 +19,13 @@ Then open http://localhost:8000.
 
 ## Add or correct cards
 
-On the site: use **Add notes** or the **Edit** link beside any card in **Study guide**. Changes stay in your browser until
-you choose **Copy the updated file** and paste it over `data/cards.json` on GitHub. Everyone gets them on their next visit.
-If two people are editing, take turns: pasting replaces the whole file.
+On the site, **Check facts** lists every topic and answer, for the whole tent or one person. Each section has its own address,
+such as `#guide/joanie`. People tick what's correct, fix what isn't, and add new facts under **Add notes**. All of that stays in
+their own browser until they choose **Send changes**, which copies a plain-text list (or opens the share sheet on a phone).
+
+To update the site for everyone, put those corrections into `data/cards.json`. The id of each card is in the list.
+Or make the edits on the site yourself, choose **Copy the updated file** under **Add notes**, and paste it over `data/cards.json`
+on GitHub. If two people are editing, take turns: pasting replaces the whole file.
 
 By hand: `data/cards.json` holds one card per line.
 

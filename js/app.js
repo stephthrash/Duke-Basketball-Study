@@ -6,16 +6,19 @@ import { flashcards } from './flashcards.js';
 import { learn } from './learn.js';
 import { test } from './test.js';
 import { match } from './match.js';
-import { guide, add, confirmPage } from './guide.js';
+import { guide } from './check.js';
+import { add, confirmPage } from './guide.js';
 
 const screens = { home, flashcards, learn, test, match, guide, add, confirm: confirmPage };
-const here = () => (screens[location.hash.slice(1)] ? location.hash.slice(1) : 'home');
+// An address can name a section too, such as #guide/joanie.
+const parts = () => location.hash.slice(1).split('/');
+const here = () => (screens[parts()[0]] ? parts()[0] : 'home');
 
 function route() {
   document.querySelectorAll('.top nav a').forEach(a => {
     if (a.hash === `#${here()}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-  screens[here()]();
+  screens[here()](parts()[1]);
 }
 
 try {
@@ -24,7 +27,7 @@ try {
   const who = document.getElementById('who');
   who.innerHTML = `<option value="all">Whole tent</option>${db.people.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}`;
   who.value = store.who;
-  who.addEventListener('change', () => { store.who = who.value; store.scope = {}; save(); route(); });
+  who.addEventListener('change', () => { store.who = who.value; store.scope = {}; save(); if (parts()[1]) location.hash = here(); else route(); });
   document.getElementById('skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
   addEventListener('hashchange', () => { route(); scrollTo(0, 0); main.focus({ preventScroll: true }); });
   route();

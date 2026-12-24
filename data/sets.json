@@ -1,6 +1,7 @@
 [
 {"id": "roster", "title": "Player roster", "group": "The team", "owners": ["christian"]},
 {"id": "staff", "title": "Coaching staff", "group": "The team", "owners": ["stephen"]},
+{"id": "gm", "title": "General manager", "group": "The team", "owners": ["stephen", "emilys"]},
 {"id": "support", "title": "Front office and support staff", "group": "The team", "owners": ["stephen"]},
 {"id": "facts", "title": "Player facts", "group": "The team", "owners": ["joanie", "christian"]},
 {"id": "recruits", "title": "Freshman and recruiting ranks", "group": "The team", "owners": ["emilio"]},

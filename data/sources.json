@@ -1,0 +1,346 @@
+{
+ "roster": {
+  "name": "GoDuke roster",
+  "url": "https://goduke.com/sports/mens-basketball/roster"
+ },
+ "coaches": {
+  "name": "GoDuke coaches",
+  "url": "https://goduke.com/sports/mens-basketball/coaches"
+ },
+ "staff": {
+  "name": "GoDuke staff directory",
+  "url": "https://goduke.com/staff-directory"
+ },
+ "stats": {
+  "name": "GoDuke season stats",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27"
+ },
+ "realgm": {
+  "name": "RealGM rosters",
+  "url": "https://basketball.realgm.com/ncaa/conferences/Ivy-League/14/Duke/31/rosters"
+ },
+ "espnsched": {
+  "name": "ESPN schedule",
+  "url": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/150"
+ },
+ "accsched": {
+  "name": "ACC schedule",
+  "url": "https://theacc.com/schedule.aspx?schedule=4772"
+ },
+ "noncon": {
+  "name": "GoDuke non-conference schedule",
+  "url": "https://goduke.com/news/2026/8/7/mens-basketball-duke-announces-complete-2026-27-non-conference-schedule"
+ },
+ "espn100": {
+  "name": "247Sports on ESPN final 2026 rankings",
+  "url": "https://247sports.com/college/duke/article/duke-well-represented-in-final-espn-rankings-for-2026-283911654/"
+ },
+ "r247": {
+  "name": "Roundtable on 247Sports rankings",
+  "url": "https://roundtable.io/sports/ncaa/duke/news/where-duke-basketball-recruits-finish-in-247sports-rankings"
+ },
+ "accpre": {
+  "name": "ACC Sports Journal preseason poll",
+  "url": "https://accsports.com/news/acc-mens-basketball-preseason-poll-2026-27/"
+ },
+ "appre": {
+  "name": "CBS Sports preseason AP poll",
+  "url": "https://www.cbssports.com/college-basketball/news/ap-top-25-poll-2026-27-college-basketball-rankings-florida-duke-illinois/"
+ },
+ "ap2": {
+  "name": "WPTF, Nov. 9 AP poll",
+  "url": "https://www.wptf.com/2026/11/09/florida-duke-continue-to-lead-in-ap-hoops-poll/"
+ },
+ "ap4": {
+  "name": "ESPN, Nov. 30 AP poll",
+  "url": "https://www.espn.com/mens-college-basketball/story/_/id/50639322/ap-mens-top-25-poll-reaction-week-4"
+ },
+ "ap3": {
+  "name": "WRAL/AP, Nov. 23 AP poll",
+  "url": "https://www.wral.com/news/ap/ca421-houston-leaps-7-spots-to-no-1-in-ap-top-25-mens-poll-duke-and-michigan-state-drop-out-of-top-10/"
+ },
+ "ap5": {
+  "name": "ESPN, Dec. 7 AP poll",
+  "url": "https://www.espn.com/mens-college-basketball/story/_/id/50706341/ap-mens-top-25-poll-reaction-week-5"
+ },
+ "ap7": {
+  "name": "Roundtable, Dec. 21 AP poll",
+  "url": "https://roundtable.io/sports/ncaa/duke/mbb/dukes-latest-place-in-ap-top-25-polls-after-two-easy-wins"
+ },
+ "naismith": {
+  "name": "Naismith Trophy watch list",
+  "url": "https://naismithtrophy.com/2026-27-jersey-mikes-naismith-trophy-mens-college-player-of-the-year-watch-list/"
+ },
+ "halllists": {
+  "name": "Michigan Athletics, full Hall of Fame lists",
+  "url": "https://mgoblue.com/news/2026/10/26/2026-27-michigan-mens-basketball-awards-and-honors"
+ },
+ "erving": {
+  "name": "Syracuse Athletics on the Erving list",
+  "url": "https://cuse.com/news/2026/10/28/mens-basketball-tobiason-named-to-erving-watch-list"
+ },
+ "nabc": {
+  "name": "NABC watch list",
+  "url": "https://greenvillesportsmedia.com/2026/11/04/acc-players-2027-nabc-player-of-the-year-watch-list/"
+ },
+ "apaa": {
+  "name": "CBS Sports, AP preseason All-America team",
+  "url": "https://www.cbssports.com/college-basketball/news/ap-preseason-all-america-team-2026-27-jeremy-fears-thomas-haugh/"
+ },
+ "boozerpow": {
+  "name": "GoDuke, Boozer Player of the Week",
+  "url": "https://goduke.com/news/2026/12/7/mens-basketball-boozer-named-acc-player-of-the-week"
+ },
+ "jbbrow": {
+  "name": "GoDuke, Boumtje Boumtje Rookie of the Week",
+  "url": "https://goduke.com/news/2026/12/14/mens-basketball-boumtje-boumtje-named-acc-rookie-of-the-week"
+ },
+ "ctc": {
+  "name": "GoDuke, Countdown to Craziness",
+  "url": "https://goduke.com/news/2026/10/3/mens-basketball-debuts-at-countdown-to-craziness"
+ },
+ "tenn": {
+  "name": "GoDuke, Tennessee exhibition",
+  "url": "https://goduke.com/news/2026/10/20/mens-basketball-no-2-duke-cruises-past-no-8-tennessee-103-64-in-exhibition"
+ },
+ "kansas": {
+  "name": "GoDuke, Kansas exhibition",
+  "url": "https://goduke.com/news/2026/10/25/mens-basketball-ngongba-ii-dominates-no-2-duke-wins-90-84-in-exhibition-at-no-17-kansas"
+ },
+ "coastalrec": {
+  "name": "GoDuke, Coastal Carolina recap",
+  "url": "https://goduke.com/news/2026/11/5/mens-basketball-blue-devils-run-past-coastal-carolina-113-52"
+ },
+ "stoj": {
+  "name": "NBA.com on Stojakovic",
+  "url": "https://www.nba.com/news/illinois-andrej-stojakovic-46-points-against-duke"
+ },
+ "florec": {
+  "name": "GoDuke, Florida recap",
+  "url": "https://goduke.com/news/2026/12/1/mens-basketball-no-13-duke-defeats-no-3-florida-74-63-behind-boozers-career-night"
+ },
+ "garec": {
+  "name": "GoDuke, Georgia recap",
+  "url": "https://goduke.com/news/2026/12/8/mens-basketball-boumtje-boumtje-and-sarr-record-double-doubles-for-no-6-duke-in-74-63-victory-over-georgia"
+ },
+ "tturec": {
+  "name": "GoDuke, Texas Tech recap",
+  "url": "https://goduke.com/news/2026/12/21/mens-basketball-defense-leads-no-6-duke-past-no-16-texas-tech-68-48"
+ },
+ "doc": {
+  "name": "Stephen's study guide sections",
+  "url": "https://claude.ai/artifact/CmMgUorq9zAxquATSUdbH8"
+ },
+ "hood": {
+  "name": "Sports Illustrated on Rodney Hood",
+  "url": "https://www.si.com/college/duke/blue-devils-basketball-hc-jon-scheyer-confirms-new-intern-addition-staff"
+ },
+ "hires": {
+  "name": "Sports Illustrated on the 2026 hires",
+  "url": "https://www.si.com/college/duke/blue-devils-basketball-makes-new-hires-scheyer-staff"
+ },
+ "ngin": {
+  "name": "Sports Illustrated on Ngongba",
+  "url": "https://www.si.com/college/duke/blue-devils-basketball-latest-big-man-patrick-ngongba-injury-status"
+ },
+ "c27": {
+  "name": "247Sports 2027 commits",
+  "url": "https://247sports.com/college/duke/season/2027-basketball/commits/"
+ },
+ "e27": {
+  "name": "ESPN 2027 class rankings",
+  "url": "https://www.espn.com/mens-college-basketball/story/_/id/50242145/2027-mens-basketball-recruiting-class-rankings"
+ },
+ "crazies": {
+  "name": "The Chronicle guide to the Crazies",
+  "url": "https://dukechronicle.com/article/2024/12/duke-mens-womens-basketball-college-rules-explanation-guide-cameron-crazies-terminology-season-format-scheyer-lawson"
+ },
+ "crwiki": {
+  "name": "Wikipedia, Cameron Crazies",
+  "url": "https://en.wikipedia.org/wiki/Cameron_Crazies"
+ },
+ "cameron": {
+  "name": "GoDuke, Cameron Indoor Stadium",
+  "url": "https://goduke.com/facilities/cameron-indoor-stadium/11"
+ },
+ "camwiki": {
+  "name": "Wikipedia, Cameron Indoor Stadium",
+  "url": "https://en.wikipedia.org/wiki/Cameron_Indoor_Stadium"
+ },
+ "towel": {
+  "name": "The Chronicle on Crazy Towel Guy",
+  "url": "https://dukechronicle.com/article/2022/03/crazy-towel-guy-duke-basketball-coach-k-cameron-indoor-stadium"
+ },
+ "kville": {
+  "name": "Wikipedia, Krzyzewskiville",
+  "url": "https://en.wikipedia.org/wiki/Krzyzewskiville"
+ },
+ "baker": {
+  "name": "GoDuke, Rachel Baker",
+  "url": "https://goduke.com/staff-directory/rachel-baker/959"
+ },
+ "cbwiki": {
+  "name": "Wikipedia, Cayden Boozer",
+  "url": "https://en.wikipedia.org/wiki/Cayden_Boozer"
+ },
+ "dswiki": {
+  "name": "Wikipedia, Dame Sarr",
+  "url": "https://en.wikipedia.org/wiki/Dame_Sarr"
+ },
+ "jbwiki": {
+  "name": "Wikipedia, John Blackwell",
+  "url": "https://en.wikipedia.org/wiki/John_Blackwell_(basketball)"
+ },
+ "dbp": {
+  "name": "Duke Basketball Report on Duke Blue Planet",
+  "url": "https://www.dukebasketballreport.com/main/95457/2026-27-duke-blue-planet-episode-3-pro-devils"
+ },
+ "bio-Foster": {
+  "name": "GoDuke bio, Caleb Foster",
+  "url": "https://goduke.com/sports/mens-basketball/roster/caleb-foster/24885"
+ },
+ "bio-Boozer": {
+  "name": "GoDuke bio, Cayden Boozer",
+  "url": "https://goduke.com/sports/mens-basketball/roster/cayden-boozer/24883"
+ },
+ "bio-Rippey": {
+  "name": "GoDuke bio, Deron Rippey Jr.",
+  "url": "https://goduke.com/sports/mens-basketball/roster/deron-rippey-jr/24889"
+ },
+ "bio-Wilkins": {
+  "name": "GoDuke bio, Sebastian Wilkins",
+  "url": "https://goduke.com/sports/mens-basketball/roster/sebastian-wilkins/24888"
+ },
+ "bio-Sarr": {
+  "name": "GoDuke bio, Dame Sarr",
+  "url": "https://goduke.com/sports/mens-basketball/roster/dame-sarr/24887"
+ },
+ "bio-Scharnowski": {
+  "name": "GoDuke bio, Drew Scharnowski",
+  "url": "https://goduke.com/sports/mens-basketball/roster/drew-scharnowski/24890"
+ },
+ "bio-Howard": {
+  "name": "GoDuke bio, Bryson Howard",
+  "url": "https://goduke.com/sports/mens-basketball/roster/bryson-howard/24891"
+ },
+ "bio-Blackwell": {
+  "name": "GoDuke bio, John Blackwell",
+  "url": "https://goduke.com/sports/mens-basketball/roster/john-blackwell/24892"
+ },
+ "bio-Williams": {
+  "name": "GoDuke bio, Cameron Williams",
+  "url": "https://goduke.com/sports/mens-basketball/roster/cameron-williams/24893"
+ },
+ "bio-Meyer": {
+  "name": "GoDuke bio, Maxime Meyer",
+  "url": "https://goduke.com/sports/mens-basketball/roster/maxime-meyer/24894"
+ },
+ "bio-Ngongba": {
+  "name": "GoDuke bio, Patrick Ngongba II",
+  "url": "https://goduke.com/sports/mens-basketball/roster/patrick-ngongba-ii/24886"
+ },
+ "bio-Theodosiou": {
+  "name": "GoDuke bio, Jacob Theodosiou",
+  "url": "https://goduke.com/sports/mens-basketball/roster/jacob-theodosiou/24895"
+ },
+ "bio-Boumtje": {
+  "name": "GoDuke bio, Joaquim Boumtje Boumtje",
+  "url": "https://goduke.com/sports/mens-basketball/roster/joaquim-boumtje-boumtje/24896"
+ },
+ "bio-Arnold": {
+  "name": "GoDuke bio, Nick Arnold",
+  "url": "https://goduke.com/sports/mens-basketball/roster/nick-arnold/24897"
+ },
+ "co-scheyer": {
+  "name": "GoDuke bio, Jon Scheyer",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/jon-scheyer/5423"
+ },
+ "co-carrawell": {
+  "name": "GoDuke bio, Chris Carrawell",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/chris-carrawell/5424"
+ },
+ "co-dildy": {
+  "name": "GoDuke bio, Emanuel Dildy",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/emanuel-dildy/5426"
+ },
+ "co-thornton": {
+  "name": "GoDuke bio, Tyler Thornton",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/tyler-thornton/5428"
+ },
+ "co-conklin": {
+  "name": "GoDuke bio, Kj Conklin",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/kj-conklin/5464"
+ },
+ "co-mccain": {
+  "name": "GoDuke bio, Jayce Mccain",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/jayce-mccain/5429"
+ },
+ "co-schrage": {
+  "name": "GoDuke bio, Mike Schrage",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/mike-schrage/5425"
+ },
+ "newc": {
+  "name": "Sports Illustrated on the newcomers",
+  "url": "https://www.si.com/college/duke/blue-devils-get-know-every-basketball-newcomer"
+ },
+ "box-army": {
+  "name": "GoDuke box score, Army West Point",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/army-west-point/boxscore/25757"
+ },
+ "box-coastal": {
+  "name": "GoDuke box score, Coastal Carolina",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/coastal-carolina/boxscore/25758"
+ },
+ "box-msu": {
+  "name": "GoDuke box score, Michigan State",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/michigan-st-/boxscore/24891"
+ },
+ "box-siue": {
+  "name": "GoDuke box score, SIUE",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/siue/boxscore/25759"
+ },
+ "box-illinois": {
+  "name": "GoDuke box score, Illinois",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/illinois/boxscore/24902"
+ },
+ "box-wsu": {
+  "name": "GoDuke box score, Washington State",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/washington-st-/boxscore/25337"
+ },
+ "box-uconn": {
+  "name": "GoDuke box score, UConn",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/uconn/boxscore/24892"
+ },
+ "box-florida": {
+  "name": "GoDuke box score, Florida",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/florida/boxscore/24941"
+ },
+ "box-harvard": {
+  "name": "GoDuke box score, Harvard",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/harvard/boxscore/25753"
+ },
+ "box-georgia": {
+  "name": "GoDuke box score, Georgia",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/georgia/boxscore/25754"
+ },
+ "box-campbell": {
+  "name": "GoDuke box score, Campbell",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/campbell/boxscore/25760"
+ },
+ "box-grambling": {
+  "name": "GoDuke box score, Grambling State",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/grambling/boxscore/25761"
+ },
+ "box-ttu": {
+  "name": "GoDuke box score, Texas Tech",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/texas-tech/boxscore/24893"
+ },
+ "br": {
+  "name": "Bleacher Report, Dec. 21 AP poll",
+  "url": "https://bleacherreport.com/articles/25547311-ap-college-basketball-poll-2026-week-8-rankings-released-top-risers-and-fallers"
+ },
+ "misc": {
+  "name": "Duke Athletics",
+  "url": "https://goduke.com/sports/mens-basketball"
+ }
+}

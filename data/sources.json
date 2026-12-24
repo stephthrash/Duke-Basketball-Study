@@ -19,10 +19,6 @@
   "name": "RealGM rosters",
   "url": "https://basketball.realgm.com/ncaa/conferences/Ivy-League/14/Duke/31/rosters"
  },
- "espnsched": {
-  "name": "ESPN schedule",
-  "url": "https://www.espn.com/mens-college-basketball/team/schedule/_/id/150"
- },
  "accsched": {
   "name": "ACC schedule",
   "url": "https://theacc.com/schedule.aspx?schedule=4772"
@@ -46,14 +42,6 @@
  "appre": {
   "name": "CBS Sports preseason AP poll",
   "url": "https://www.cbssports.com/college-basketball/news/ap-top-25-poll-2026-27-college-basketball-rankings-florida-duke-illinois/"
- },
- "ap2": {
-  "name": "WPTF, Nov. 9 AP poll",
-  "url": "https://www.wptf.com/2026/11/09/florida-duke-continue-to-lead-in-ap-hoops-poll/"
- },
- "ap4": {
-  "name": "ESPN, Nov. 30 AP poll",
-  "url": "https://www.espn.com/mens-college-basketball/story/_/id/50639322/ap-mens-top-25-poll-reaction-week-4"
  },
  "ap3": {
   "name": "WRAL/AP, Nov. 23 AP poll",
@@ -342,5 +330,45 @@
  "misc": {
   "name": "Duke Athletics",
   "url": "https://goduke.com/sports/mens-basketball"
+ },
+ "gdsched": {
+  "name": "GoDuke schedule",
+  "url": "https://goduke.com/sports/mens-basketball/schedule/2026-27"
+ },
+ "siuepre": {
+  "name": "GoDuke, SIUE preview",
+  "url": "https://goduke.com/news/2026/11/12/mens-basketball-blue-devils-back-at-cameron-on-friday-against-siue"
+ },
+ "illpre": {
+  "name": "GoDuke, Illinois preview",
+  "url": "https://goduke.com/news/2026/11/16/mens-basketball-no-5-duke-hosts-no-10-illinois-in-top-10-showdown-tuesday"
+ },
+ "ttupre": {
+  "name": "GoDuke, Texas Tech preview",
+  "url": "https://goduke.com/news/2026/12/20/mens-basketball-duke-returns-to-msg-for-top-20-matchup-with-texas-tech"
+ },
+ "camhist": {
+  "name": "GoDuke, Cameron history",
+  "url": "https://goduke.com/sports/2005/11/29/cameron-indoor-stadium-history"
+ },
+ "camname": {
+  "name": "GoDuke, When Cameron Became Cameron",
+  "url": "https://goduke.com/news/2022/1/21/mens-basketball-when-cameron-became-cameron"
+ },
+ "kv40": {
+  "name": "Duke Today, Krzyzewskiville turns 40",
+  "url": "https://today.duke.edu/2026/02/krzyzewskiville-turns-40"
+ },
+ "khamenia": {
+  "name": "Sports Illustrated on Nik Khamenia",
+  "url": "https://www.si.com/college/duke/blue-devils-former-forward-will-now-suit-up-against-previous-team"
+ },
+ "li-boozer": {
+  "name": "LinkedIn, Cayden Boozer",
+  "url": "https://www.linkedin.com/in/cayden-boozer-4096602b3"
+ },
+ "li-theo": {
+  "name": "LinkedIn, Jacob Theodosiou",
+  "url": "https://www.linkedin.com/in/jacob-theodosiou"
  }
 }

@@ -1,17 +1,17 @@
 [
-{"what": "This year's head line monitors and vice presidents of tenting", "why": "I only found the 2025-26 names.", "set": "kville"},
+{"what": "This year's head line monitors and vice presidents of tenting", "why": "The Chronicle covered the 2026-27 tenting rules on November 12, but I could not open the article. Names, tent counts and the grace rule should come from there or the policy itself.", "set": "kville"},
 {"what": "Team captains", "why": "No announcement turned up for 2026-27.", "set": "misc"},
 {"what": "The 2026-27 team poster tagline", "why": "The 2025 test asked for it. No source found.", "set": "misc"},
 {"what": "Follower counts for the team accounts", "why": "These change daily. Add them just before the test.", "set": "teamig"},
 {"what": "Tweets and ESPN alerts", "why": "The 2025 test used screenshots of each, and the guide has no owner for Twitter.", "set": "misc"},
 {"what": "Player nicknames", "why": "The 2025 test asked for three. Best found in Blue Planet and the podcast.", "set": "facts"},
 {"what": "Flagrant fouls", "why": "GoDuke box scores list technicals but not flagrants. The 2025 test asked about them.", "set": "season"},
-{"what": "Former Blue Devils who will play or coach in Cameron", "why": "Darren Harris went to Indiana. I could not confirm where Nik Khamenia went.", "set": "sched"},
+{"what": "Former Blue Devils who will play or coach in Cameron", "why": "Nik Khamenia is at UConn and Darren Harris is at Indiana, and neither comes to Cameron. I did not find anyone on the home ACC opponents.", "set": "sched"},
 {"what": "Birthdays for Sebastian Wilkins and Nick Arnold", "why": "Not listed on RealGM or GoDuke.", "set": "roster"},
 {"what": "Graduate assistants", "why": "GoDuke has no current list.", "set": "support"},
 {"what": "Countdown to Craziness walkout songs and guests", "why": "Recaps cover only the scrimmage.", "set": "ctc"},
 {"what": "Duke Blue Planet notes", "why": "Seven episodes were out by December 24. Someone has to watch them.", "set": "dbp1"},
 {"what": "Team TikTok, team Instagram and player Instagrams", "why": "These need a signed-in look.", "set": "tiktok"},
-{"what": "LinkedIn profiles", "why": "Each profile needs a signed-in look to be sure it is the right person.", "set": "linkedin"},
+{"what": "LinkedIn for the other players", "why": "Drew Scharnowski's only match lists Belmont. Nothing turned up for Deron Rippey Jr., Bryson Howard, John Blackwell, Cameron Williams, Maxime Meyer or Joaquim Boumtje Boumtje.", "set": "linkedin"},
 {"what": "The three games before the test", "why": "Georgia Tech, California and Syracuse change the record, stats, polls and streaks.", "set": "gt"}
 ]

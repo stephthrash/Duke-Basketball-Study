@@ -81,13 +81,13 @@ summary small{color:var(--soft);font-weight:400;font-size:15px}.scope details>di
 .tiles button.ans{font:600 20px/1.2 var(--display);letter-spacing:-.02em;align-items:flex-start}
 .tiles button:hover{background:#e6edf5}.tiles .on{background:var(--blue)!important;color:#fff}.tiles .bad{background:var(--ink)!important;color:var(--paper)}.tiles .gone{opacity:0;pointer-events:none}
 .clock{font:700 34px var(--display);letter-spacing:-.03em}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.scroll{overflow-x:auto;margin:14px 0 26px}
+table{border-collapse:collapse;width:100%}.scroll{overflow-x:auto;margin:14px 0 26px}
 th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{font-weight:600;border-bottom-color:var(--line)}
-.box td,.box th{white-space:nowrap;text-align:right;font-size:15px}.box .name{text-align:left}
+.box td,.box th{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:15px}.box .name{text-align:left}
 .sets h2{margin:clamp(40px,6vw,76px) 0 14px}.sets summary{font:600 21px var(--display);letter-spacing:-.02em;min-height:58px}.sets summary small{font:400 15px var(--text);letter-spacing:0}
 .qa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--hair)}.qa b{font-weight:600}.qa small{display:block;color:var(--soft);font-size:15px}.qa button{min-height:28px;align-self:start}
 .qa.edit{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 0}.flag{color:var(--blue)!important;font-weight:600}
-.find{max-width:560px}.lead{font-size:20px;max-width:52ch}h2+.lead{margin-top:16px}h3+p,h3+table{margin-top:12px}
+.find{max-width:560px}.lead{font-size:20px;max-width:52ch}h2+.lead{margin-top:16px}.score+.lead{margin-top:24px}h3+p,h3+table{margin-top:12px}
 .gaps{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,7vw,110px);border-top:1px solid var(--line);padding:26px 0 48px}.bar+.gaps{border-top:0;padding-top:0}
 .gaps ul{list-style:none;margin:0;padding:0}.gaps li{padding:14px 0;border-bottom:1px solid var(--hair)}.gaps li:first-child{padding-top:0}.gaps li strong{display:block}
 .foot{border-top:1px solid var(--line);padding:22px var(--gut) 34px;display:flex;flex-wrap:wrap;gap:4px 40px;font-size:15px;color:var(--soft)}.foot p{margin:0}.wait{padding:60px var(--gut)}

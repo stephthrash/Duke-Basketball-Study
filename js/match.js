@@ -69,7 +69,7 @@ function pick(cards, tries = 8) {
 }
 
 export function match() {
-  const cards = cardsInScope().filter(c => !isList(c) && c.a.length <= 42 && c.q.length <= 105);
+  const cards = cardsInScope().filter(c => !isList(c) && !c.confirm && c.a.length <= 42 && c.q.length <= 105);
   if (distinct(cards.filter(c => wrongFor(c).length > 1), 4).length < 4) return show(nothing('Match needs at least four cards with short, different answers. Add more topics.'));
   show(`<section class="stage"><div class="bar"><h1>Match</h1></div><div class="setup"><div><h2>Clear the board.</h2><p class="lead">Pick a question, then its answer. The answers all look alike, and some are decoys that match nothing. A wrong pair adds ${PENALTY} seconds.</p><button class="btn main" id="start">Start the clock</button></div>
     <div><h3>Best times on this device</h3>${scores()}</div></div></section>`);

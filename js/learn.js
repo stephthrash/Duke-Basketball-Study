@@ -2,8 +2,8 @@
 // question type, wrong ones move it down and bring it back later in the round.
 import { cardsInScope, db } from './data.js';
 import { levelOf, setLevel } from './store.js';
-import { shuffle, wrongFor, hasChoices, isList, check, checkList } from './grade.js';
-import { esc, show, keys, main, answerHtml, asOf, nothing, plural, sourceLink, announce } from './ui.js';
+import { shuffle, wrongFor, hasChoices, isList, check, checkList, partsOf } from './grade.js';
+import { esc, show, keys, main, answerHtml, asOf, nothing, plural, sourceLink, announce, doubt } from './ui.js';
 
 const ROUND = 8;
 let given = null; // cards handed over by Test ("practice what you missed")
@@ -80,11 +80,11 @@ export function learn() {
     } else if (kind === 'recall') {
       side = '<p>Say the answer to yourself, then check it.</p><button class="btn main" id="show">Show the answer</button>';
     } else if (kind === 'write') {
-      side = `<form><label for="typed">Your answer${card.spell ? '. Spelling counts.' : ''}</label><input type="text" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn main">Check</button><button type="button" class="link" id="idk">I don’t know</button></div></form>`;
+      side = `<form><label for="typed">Your answer${partsOf(card) ? `, all ${partsOf(card).length} parts` : ''}${card.spell ? '. Spelling counts.' : ''}</label><input type="text" id="typed" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="btn main">Check</button><button type="button" class="link" id="idk">I don’t know</button></div></form>`;
     } else {
-      side = `<form><label for="typed">${plural(card.a.length, 'answer')}, one per line${card.spell ? '. Spelling counts.' : ''}</label><textarea id="typed" rows="${Math.min(14, card.a.length + 1)}" spellcheck="false"></textarea><div class="row"><button class="btn main">Check</button><button type="button" class="link" id="idk">I don’t know</button></div></form>`;
+      side = `<form><label for="typed">${plural(card.a.length, 'answer')}, one per line${card.ordered ? ', in order' : ''}${card.spell ? '. Spelling counts.' : ''}</label><textarea id="typed" rows="${Math.min(14, card.a.length + 1)}" spellcheck="false"></textarea><div class="row"><button class="btn main">Check</button><button type="button" class="link" id="idk">I don’t know</button></div></form>`;
     }
-    box.innerHTML = `<div class="ask"><div><h2>${esc(card.q)}</h2><p class="where">${esc(db.setById[card.set].title)}</p></div><div id="side">${side}<div id="fb"></div></div></div>`;
+    box.innerHTML = `<div class="ask"><div><h2>${esc(card.q)}</h2><p class="where">${esc(db.setById[card.set].title)} ${doubt(card, true)}</p></div><div id="side">${side}<div id="fb"></div></div></div>`;
     const typed = box.querySelector('#typed');
     typed?.focus();
     box.querySelector('.picks')?.addEventListener('click', e => {
@@ -104,7 +104,7 @@ export function learn() {
     box.querySelector('form')?.addEventListener('submit', e => {
       e.preventDefault();
       if (answered || !typed.value.trim()) return;
-      if (kind === 'write') { const r = check(card, typed.value); settle(r.ok, r.close ? 'Right idea, but check the spelling.' : ''); } else {
+      if (kind === 'write') { const r = check(card, typed.value); settle(r.ok, r.close ? 'Right idea, but check the spelling.' : r.right && !r.ok ? `You got ${r.right} of ${r.of} parts.` : ''); } else {
         const r = checkList(card, typed.value);
         settle(r.ok, `${r.right} of ${card.a.length}.`, r.got);
       }
@@ -113,7 +113,7 @@ export function learn() {
   }
 
   const reveal = card => `<div class="say">${answerHtml(card)}${tail(card)}</div>`;
-  const tail = card => `${card.note || card.live ? `<p>${esc([card.note, asOf(card)].filter(Boolean).join(' '))}</p>` : ''}<p>Source: ${sourceLink(card)}</p>`;
+  const tail = card => `${doubt(card)}${card.note || card.live ? `<p>${esc([card.note, asOf(card)].filter(Boolean).join(' '))}</p>` : ''}<p>Source: ${sourceLink(card)}</p>`;
 
   function move(ok) {
     const { card } = now;

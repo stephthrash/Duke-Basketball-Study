@@ -71,7 +71,7 @@ export function guide() {
         const a = isList(c) ? text.split('\n').map(x => x.trim()).filter(Boolean) : text;
         const own = store.added.findIndex(x => x.id === id);
         // A corrected answer drops the old accepted spellings and the "to confirm" flag.
-        const change = act === 'delete' ? { gone: 1 } : { q, a, ...(answerText({ a }) === answerText(c) ? {} : { alt: [], confirm: '' }) };
+        const change = act === 'delete' ? { gone: 1 } : { q, a, ...(answerText({ a }) === answerText(c) ? {} : { alt: [], confirm: '', parts: [], itemAlt: [] }) };
         if (own >= 0) { if (act === 'delete') store.added.splice(own, 1); else Object.assign(store.added[own], change); } else store.edits[id] = { ...store.edits[id], ...change };
         save(); merge();
       }

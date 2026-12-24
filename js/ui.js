@@ -48,3 +48,6 @@ export function speak(text) {
   speechSynthesis.speak(new SpeechSynthesisUtterance(text));
   return true;
 }
+
+/** The warning on a card nobody has confirmed. The short form goes beside a question. */
+export const doubt = (card, short) => (!card.confirm ? '' : short ? '<small class="flag">Not confirmed yet</small>' : `<p class="flag">Not confirmed: ${esc(card.confirm)}</p>`);

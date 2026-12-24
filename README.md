@@ -33,12 +33,15 @@ By hand: `data/cards.json` holds one card per line.
 | `alt` | Other answers to accept. |
 | `pool` | Cards sharing a pool lend each other wrong options for multiple choice. |
 | `wrong` | Wrong options written by hand, ideally five that could pass for the answer. Used instead of the pool. Answers that are numbers, dates or scores get extra near misses automatically. |
+| `parts` | The separate things a question asks for, `["Kim Reed", "North Carolina"]`. Each is marked on its own. A part can be a list of wordings, `["mother", "mom"]`. |
+| `itemAlt` | For a list card, other accepted answers for each item, in the same order as `a`. |
+| `ordered` | `1` if a list has to be in order. |
 | `spell` | `1` if spelling counts. |
 | `exam` | `1` if the 2025 test asked something like it. |
 | `live` | `1` if it changes after each game. |
 | `src` | Key in `data/sources.json`. |
 | `note` | Shown with the answer. |
-| `confirm` | Why it needs a check. Shows on the To confirm page. |
+| `confirm` | Why it needs a check. Shows as a warning while studying and on the To confirm page. Match skips these cards. |
 
 ## After each game
 

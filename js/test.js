@@ -1,7 +1,7 @@
 import { cardsInScope, db } from './data.js';
 import { setLevel, levelOf } from './store.js';
-import { shuffle, wrongFor, hasChoices, isList, check, checkList } from './grade.js';
-import { esc, show, main, nothing, plural, sourceLink, asOf } from './ui.js';
+import { shuffle, wrongFor, hasChoices, isList, check, checkList, partsOf } from './grade.js';
+import { esc, show, main, nothing, plural, sourceLink, asOf, doubt } from './ui.js';
 import { practice, learn } from './learn.js';
 
 const setup = { n: 20, kinds: ['choice', 'tf', 'write', 'list'], minus: true, timed: true };
@@ -10,10 +10,10 @@ const LABEL = { choice: 'Multiple choice', tf: 'True or false', write: 'Written'
 export function test() {
   const cards = cardsInScope();
   if (!cards.length) return show(nothing('Nothing matches the filters you picked.'));
-  const sizes = [10, 20, 40, 65].filter((n, i) => i === 0 || n <= cards.length);
+  const sizes = [10, 20, 40, 65, 80].filter((n, i) => i === 0 || n <= cards.length);
   if (!sizes.includes(setup.n)) setup.n = sizes.at(-1);
   show(`<section class="stage"><div class="bar"><h1>Test</h1><span class="n">Drawn from ${plural(cards.length, 'card')}</span></div>
-    <form class="setup"><div><h2>Set the test up.</h2><p class="lead">The 2025 test had 65 questions in 60 minutes. Wrong answers lost points and blanks scored zero.</p></div>
+    <form class="setup"><div><h2>Set the test up.</h2><p class="lead">The 2025 test had 65 questions and the 2026 test had 80, both in 60 minutes. Wrong answers lost points.</p></div>
     <div><fieldset><legend>Questions</legend><div class="opts">${sizes.map(n => `<label class="opt"><input type="radio" name="n" id="n${n}" value="${n}"${setup.n === n ? ' checked' : ''}>${n}</label>`).join('')}</div></fieldset>
     <fieldset><legend>Question types</legend>${Object.entries(LABEL).map(([k, v]) => `<label class="opt"><input type="checkbox" name="kind" id="k-${k}" value="${k}"${setup.kinds.includes(k) ? ' checked' : ''}>${v}</label>`).join('')}</fieldset>
     <fieldset><legend>Rules</legend><label class="opt"><input type="checkbox" id="minus"${setup.minus ? ' checked' : ''}>Wrong answers lose points</label><label class="opt"><input type="checkbox" id="timed"${setup.timed ? ' checked' : ''}>60-minute clock</label></fieldset>
@@ -38,7 +38,7 @@ function draw(cards) {
     const can = isList(card) ? ['list'] : ['choice', 'tf', 'write'].filter(k => (k === 'write' ? card.a.length <= 44 : hasChoices(card)));
     const kind = shuffle(can.filter(k => want.includes(k)))[0];
     if (!kind) continue;
-    const it = { card, kind, points: kind === 'list' ? card.a.length : 1 };
+    const it = { card, kind, points: kind === 'list' ? card.a.length : kind === 'write' ? partsOf(card)?.length || 1 : 1 };
     if (kind === 'choice') it.options = shuffle([card.a, ...wrongFor(card)]);
     if (kind === 'tf') { it.truth = Math.random() < 0.5; it.claim = it.truth ? card.a : wrongFor(card, 1)[0]; }
     items.push(it);
@@ -63,7 +63,7 @@ function run(items) {
     if (!s) grade();
   }, 500) : 0;
   show(`<section class="stage"><div class="bar"><h1>Test</h1><span class="n">${plural(items.length, 'question')}, ${plural(total, 'point')}</span><span class="clock" id="clock">${setup.timed ? '60:00' : ''}</span></div>
-    <form><ol class="paper">${items.map((it, i) => `<li><div><h3>${esc(it.card.q)} <small>${plural(it.points, 'point')}${it.card.spell && /write|list/.test(it.kind) ? ', spelling counts' : ''}</small></h3>${field(it, i)}</div></li>`).join('')}</ol>
+    <form><ol class="paper">${items.map((it, i) => `<li><div><h3>${esc(it.card.q)} <small>${plural(it.points, 'point')}${it.card.spell && /write|list/.test(it.kind) ? ', spelling counts' : ''}${it.card.ordered && it.kind === 'list' ? ', in order' : ''}</small> ${doubt(it.card, true)}</h3>${field(it, i)}</div></li>`).join('')}</ol>
     <div class="row"><button class="btn main">Turn it in</button></div></form></section>`, () => clearInterval(tick));
   scrollTo(0, 0);
   const form = main.querySelector('form');
@@ -80,7 +80,7 @@ function run(items) {
       let ok = false;
       if (v === '') it.blank = true;
       else if (it.kind === 'choice') { ok = it.options[v] === it.card.a; it.typed = it.options[v]; } else if (it.kind === 'tf') ok = (v === 'True') === it.truth;
-      else { const r = check(it.card, v); ok = r.ok; it.blank = !!r.blank; }
+      else { const r = check(it.card, v); ok = r.ok; it.blank = !!r.blank; if (r.of) { Object.assign(it, { ok, right: r.right, lost: r.wrong }); return; } }
       Object.assign(it, { ok, right: ok ? 1 : 0, lost: ok || it.blank ? 0 : 1 });
     });
     items.forEach(it => { if (it.ok) setLevel(it.card.id, Math.max(2, levelOf(it.card.id))); else if (!it.blank) setLevel(it.card.id, levelOf(it.card.id) - 1); });
@@ -114,7 +114,7 @@ function verdict(it) {
   const c = it.card;
   const note = [c.note, asOf(c)].filter(Boolean).join(' ');
   const said = it.kind === 'tf' ? `“${it.claim}”: you said ${String(it.typed).toLowerCase()}` : `You wrote: ${String(it.typed).split('\n').filter(Boolean).join('; ')}`;
-  const head = it.ok ? '<p class="right">Right</p>' : it.blank ? '<p class="bad">Blank</p>' : `<p class="bad">${it.kind === 'list' ? `${it.right} of ${c.a.length}` : 'Missed'}</p><p>${esc(said)}</p>`;
+  const head = it.ok ? '<p class="right">Right</p>' : it.blank ? '<p class="bad">Blank</p>' : `<p class="bad">${it.kind === 'list' ? `${it.right} of ${c.a.length}` : it.right ? `${it.right} of ${it.points} parts` : 'Missed'}</p><p>${esc(said)}</p>`;
   const answer = isList(c) ? `<ul class="hits">${c.a.map((a, i) => `<li${it.got && !it.got[i] ? ' class="x"' : ''}>${esc(a)}</li>`).join('')}</ul>` : `<p><b>${esc(c.a)}</b></p>`;
-  return `${head}${answer}${note ? `<p>${esc(note)}</p>` : ''}<p>Source: ${sourceLink(c)}</p>`;
+  return `${head}${answer}${note ? `<p>${esc(note)}</p>` : ''}${doubt(c)}<p>Source: ${sourceLink(c)}</p>`;
 }

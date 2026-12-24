@@ -370,5 +370,29 @@
  "li-theo": {
   "name": "LinkedIn, Jacob Theodosiou",
   "url": "https://www.linkedin.com/in/jacob-theodosiou"
+ },
+ "coachk": {
+  "name": "GoDuke bio, Mike Krzyzewski",
+  "url": "https://goduke.com/sports/mens-basketball/roster/coaches/mike-krzyzewski/4159"
+ },
+ "nba26": {
+  "name": "GoDuke, Blue Devils in the NBA",
+  "url": "https://goduke.com/news/2026/10/20/mens-basketball-nba-season-begins-with-26-rostered-blue-devils"
+ },
+ "npoy": {
+  "name": "GoDuke, national players of the year",
+  "url": "https://goduke.com/sports/2009/6/25/national-players-of-the-year"
+ },
+ "redick": {
+  "name": "GoDuke Hall of Fame, JJ Redick",
+  "url": "https://goduke.com/honors/duke-athletics-hall-of-fame/jj-redick/163"
+ },
+ "rafters": {
+  "name": "GoDuke, numbers retired in 2007",
+  "url": "https://goduke.com/news/2007/1/11/745662"
+ },
+ "chron27": {
+  "name": "The Chronicle, 2026-27 tenting rules",
+  "url": "https://dukechronicle.com/article/duke-university-student-government-tenting-kville-rules-multicultural-religious-leaders-council-20261112"
  }
 }

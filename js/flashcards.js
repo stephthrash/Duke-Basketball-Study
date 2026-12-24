@@ -1,7 +1,7 @@
 import { db, cardsInScope } from './data.js';
 import { toggleStar, starred } from './store.js';
 import { shuffle, answerText, isList } from './grade.js';
-import { esc, show, keys, main, answerHtml, asOf, nothing, speak, announce } from './ui.js';
+import { esc, show, keys, main, answerHtml, asOf, nothing, speak, announce, doubt } from './ui.js';
 
 const mode = { mixed: false, flip: false };
 
@@ -17,11 +17,11 @@ export function flashcards() {
   function draw(focus) {
     const c = deck[i];
     const answer = back !== mode.flip;
-    const note = answer ? [c.note, asOf(c)].filter(Boolean).join(' ') : '';
+    const note = answer ? [c.note, asOf(c), c.confirm && `Not confirmed: ${c.confirm}`].filter(Boolean).join(' ') : '';
     main.querySelector('#fc').innerHTML = `<button class="face${answer ? ' back' : ''}" id="face" aria-label="Flip the card"><div>${answer ? answerHtml(c) : question(c)}${note ? `<small>${esc(note)}</small>` : ''}</div></button>
       <div class="row"><button class="btn" id="prev"${i ? '' : ' disabled'}>Previous</button><button class="btn main" id="next"${i < deck.length - 1 ? '' : ' disabled'}>Next</button>
         <button class="link" id="star" aria-pressed="${starred(c.id)}">${starred(c.id) ? 'Starred' : 'Star this card'}</button><button class="link" id="say">Read aloud</button>
-        <span class="push">${esc(db.setById[c.set].title)}</span></div>`;
+        <span class="push">${doubt(c, true)} ${esc(db.setById[c.set].title)}</span></div>`;
     main.querySelector('#at').textContent = `${i + 1} of ${deck.length}`;
     if (focus) main.querySelector(`#${focus}`)?.focus();
   }

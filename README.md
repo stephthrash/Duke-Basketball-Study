@@ -32,7 +32,7 @@ By hand: `data/cards.json` holds one card per line.
 | `q`, `a` | Question and answer. Use a list, `["one", "two"]`, for several answers. |
 | `alt` | Other answers to accept. |
 | `pool` | Cards sharing a pool lend each other wrong options for multiple choice. |
-| `wrong` | Wrong options written by hand. Used instead of the pool. |
+| `wrong` | Wrong options written by hand, ideally five that could pass for the answer. Used instead of the pool. Answers that are numbers, dates or scores get extra near misses automatically. |
 | `spell` | `1` if spelling counts. |
 | `exam` | `1` if the 2025 test asked something like it. |
 | `live` | `1` if it changes after each game. |

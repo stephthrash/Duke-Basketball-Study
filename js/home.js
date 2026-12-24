@@ -4,31 +4,11 @@ import { esc, show, plural, main } from './ui.js';
 
 const openGroups = new Set();
 
-/** One spot on the floor per card, spiralling out from the rim. */
-function spots(n) {
-  const out = [];
-  for (let i = 1; out.length < n && i < 9000; i++) {
-    const r = 11.6 * Math.sqrt(i) * Math.max(1, Math.sqrt(560 / Math.max(n, 40)));
-    const t = i * 2.39996;
-    const x = 250 + r * Math.cos(t);
-    const y = 52 + r * Math.sin(t);
-    if (x > 8 && x < 492 && y > 8 && y < 462) out.push([x, y]);
-    if (r > 900) break;
-  }
-  return out;
-}
-
-function court(cards) {
-  const at = spots(cards.length);
-  const dots = at.map(([x, y], i) => {
-    const l = levelOf(cards[i].id);
-    return `<circle class="l${l}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${l === 3 ? 6.4 : l ? 5 : 2.6}"/>`;
-  }).join('');
-  return `<svg viewBox="-2 -78 504 550" role="img" aria-label="Half court with one dot per card">
+function court() {
+  return `<svg viewBox="-2 -78 504 550" role="img" aria-label="Half of a basketball court">
     <g class="court"><text x="256" y="-20" text-anchor="middle">DUKE</text>
     <rect class="paint" x="190" y="0" width="120" height="190"/><path d="M0 472V0h500v472"/><circle cx="250" cy="190" r="60"/>
-    <path d="M34 0v101A221.5 221.5 0 0 0 466 101V0M210 40v12a40 40 0 0 0 80 0V40M190 470a60 60 0 0 1 120 0"/><line x1="220" x2="280" y1="40" y2="40"/><circle cx="250" cy="52" r="8"/></g>
-    <g class="shots">${dots}</g></svg>`;
+    <path d="M34 0v101A221.5 221.5 0 0 0 466 101V0M210 40v12a40 40 0 0 0 80 0V40M190 470a60 60 0 0 1 120 0"/><line x1="220" x2="280" y1="40" y2="40"/><circle cx="250" cy="52" r="8"/></g></svg>`;
 }
 
 export function home() {
@@ -40,7 +20,7 @@ export function home() {
   const count = {};
   for (const c of db.cards) count[c.set] = (count[c.set] || 0) + 1;
   const only = store.scope.only || '';
-  const best = store.times.find(t => t.who === store.who);
+  const best = store.times.find(t => t.v === 2 && t.who === store.who);
   const days = Math.round((new Date(2027, 0, 6) - new Date().setHours(0, 0, 0, 0)) / 864e5);
   const left = days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : 'Done';
   const when = days < 0 ? 'The test was January 6, 2027.' : 'The test is Wednesday, January 6.';
@@ -63,7 +43,7 @@ export function home() {
     <div class="pitch"><h1>Count Down to Test <strong>${left}</strong></h1>
       <p>${esc(when)} ${who && !store.scope.whole ? `These are the parts ${esc(who.name)} is covering.` : 'This is the whole study guide.'}</p>
       ${cards.length ? `<a class="btn main" href="#learn">Start learning ${plural(cards.length, 'card')}</a>` : '<p>No cards match. Change the filters below.</p>'}</div>
-    <figure class="floor">${court(cards)}<figcaption>${made} of ${plural(cards.length, 'card')} made. Each dot is a card. It fills in once you’ve learned it.</figcaption></figure>
+    <figure class="floor">${court()}<figcaption>${made} of ${plural(cards.length, 'card')} learned</figcaption></figure>
   </section>
   <section class="split">
     <div class="scope"><h2>What to study</h2>
@@ -77,7 +57,7 @@ export function home() {
       <li><a href="#learn"><strong>Learn</strong><em>${plural(cards.length - made, 'card')} left</em><span>Starts with multiple choice, then makes you recall and write it. Misses come back.</span></a></li>
       <li><a href="#flashcards"><strong>Flashcards</strong><em></em><span>Flip, shuffle, star, or have them read aloud.</span></a></li>
       <li><a href="#test"><strong>Test</strong><em>60 minutes</em><span>Set up like the real one, where wrong answers cost points.</span></a></li>
-      <li><a href="#match"><strong>Match</strong><em>${best ? `Best ${best.t.toFixed(1)}s` : ''}</em><span>Pair six questions with six answers against the clock.</span></a></li>
+      <li><a href="#match"><strong>Match</strong><em>${best ? `Best ${best.t.toFixed(1)}s` : ''}</em><span>Pair questions with answers against the clock. Decoys included.</span></a></li>
     </ul>
   </section>`);
 

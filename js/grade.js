@@ -13,14 +13,87 @@ export const shuffle = list => {
 export const isList = c => Array.isArray(c.a);
 export const answerText = c => (isList(c) ? c.a.join('; ') : c.a);
 
-/** Wrong options for multiple choice, or [] when the card has none that make sense. */
-export function wrongFor(card, n = 3) {
-  if (isList(card)) return [];
-  const from = card.wrong?.length ? card.wrong : [...(db.pools[card.pool] || [])];
-  return shuffle([...new Set(from)].filter(x => x !== card.a)).slice(0, n);
+const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const rand = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+
+/** What sort of answer a card has, so it can be mixed with answers that look just like it. */
+export function kindOf(card) {
+  const { a, q } = card;
+  if (isList(card)) return '';
+  if (card.pool === 'hometown') return 'place';
+  if (card.pool && !['player', 'gamedate'].includes(card.pool)) return card.pool;
+  if (/attendance/i.test(q)) return 'attendance';
+  if (/^Who (led|has)\b/.test(q) && /, [\d.]+%?$/.test(a)) return 'leader';
+  if (/^(19|20)\d\d$/.test(a)) return 'year';
+  if (new RegExp(`^(${MONTH}) \\d+$`).test(a)) return 'date';
+  if (new RegExp(`^(${MONTH}) (\\d+, )?\\d{4}$`).test(a)) return 'fulldate';
+  if (/^\d+-\d+$/.test(a)) return 'record';
+  if (/^[\d.]+%$/.test(a)) return 'percent';
+  if (/^No\. \d+$/.test(a)) return 'rank';
+  if (/^[\d,]+$/.test(a)) return 'count';
+  if (/^Where was the .* game played/.test(q)) return 'venue';
+  if (/^(Who|Whom|Which (Duke |former |2027 )*(player|coach|freshman|Blue Devil|signee))\b/.test(q) && !/[\d,:]/.test(a)) return 'person';
+  if (/(school|college)\b/i.test(q) && !/[\d%]/.test(a)) return 'school';
+  if (/^(Which|From which) country/.test(q)) return 'country';
+  if (/^(In which city|Where (is|was) .* (from|born)|What town)/.test(q) && /, /.test(a)) return 'place';
+  return '';
 }
 
-export const hasChoices = c => !isList(c) && (c.wrong?.length > 0 || (db.pools[c.pool]?.size || 0) > 3);
+/** Near misses for an answer built around a number: 5,437 might give 5,347 and 5,892. */
+export function nearMisses(card, n = 5) {
+  if (isList(card)) return [];
+  const { a } = card;
+  let make = null;
+  const near = (v, floor = 0) => {
+    const reach = v < 20 ? 5 : Math.max(6, Math.round(v * 0.12));
+    return Math.max(floor, v + (rand(1, reach) * (Math.random() < 0.5 ? -1 : 1)));
+  };
+  let m;
+  if (/^(19|20)\d\d$/.test(a)) make = () => String(+a + rand(-6, 6));
+  else if ((m = a.match(/^(20\d\d)-(\d\d)$/))) make = () => { const y = +m[1] + rand(-3, 3); return `${y}-${String(y + 1).slice(2)}`; };
+  else if ((m = a.match(new RegExp(`^(${MONTH}) (\\d{4})$`)))) make = () => `${MONTH.split('|')[rand(0, 11)]} ${+m[2] + rand(-1, 1)}`;
+  else if ((m = a.match(new RegExp(`^(${MONTH}) (\\d+)(, .*)?$`)))) make = () => `${m[1]} ${Math.min(28, near(+m[2], 1))}${m[3] || ''}`;
+  else if ((m = a.match(/^(\d+)-(\d+)$/))) make = () => `${Math.max(0, +m[1] + rand(-3, 3))}-${Math.max(0, +m[2] + rand(-3, 3))}`;
+  else if ((m = a.match(/^(\d+)\.(\d+)(%?)$/))) make = () => `${Math.max(0, +`${m[1]}.${m[2]}` + (rand(6, 45) / 10) * (rand(0, 1) ? 1 : -1)).toFixed(m[2].length)}${m[3]}`;
+  else if ((m = a.match(/^(\d)'(\d+)(½?)"$/))) make = () => `${m[1]}'${Math.max(0, Math.min(11, +m[2] + rand(-3, 4)))}${rand(0, 1) ? '½' : ''}"`;
+  else if ((m = a.match(/^(\d+):(\d\d) ([AP]M)$/))) make = () => `${rand(1, 9)}:${['00', '15', '30'][rand(0, 2)]} ${m[3]}`;
+  else if ((m = a.match(/^(No\. |\+)?([\d,]+)( [a-z]+)?$/))) make = () => `${m[1] || ''}${near(+m[2].replace(/,/g, ''), 1).toLocaleString('en-US')}${m[3] || ''}`;
+  else if ((m = a.match(/^(\d+) of (\d+)$/))) make = () => { const y = near(+m[2], 6); return `${Math.min(y, near(+m[1], 1))} of ${y}`; };
+  if (!make) return [];
+  const out = new Set();
+  for (let i = 0; i < 60 && out.size < n; i++) out.add(make());
+  out.delete(a);
+  return [...out];
+}
+
+const firstNumber = s => +(String(s).replace(/,/g, '').match(/\d+(\.\d+)?/) || [NaN])[0];
+
+/** Wrong options for multiple choice, all of the same sort as the answer. */
+export function wrongFor(card, n = 5) {
+  if (isList(card)) return [];
+  const pool = [...(db.pools[card.pool] || [])];
+  const known = card.wrong?.length ? card.wrong : pool;
+  if (kindOf(card) === 'leader' || card.pool === 'opptop') {
+    // Three names, each with the same two totals, so neither half gives it away.
+    const split = s => s.match(/^(.+), ([\d.]+)(%?)$/);
+    const [, name, total, unit] = split(card.a);
+    const names = shuffle([...new Set(known.map(k => split(k)?.[1]).filter(x => x && x !== name))]).slice(0, 2);
+    const part = total.includes('.');
+    const other = (Math.max(1, +total + (rand(1, +total > 40 ? 9 : 3) * (Math.random() < 0.5 && +total > 3 ? -1 : 1)))).toFixed(part ? 1 : 0);
+    if (names.length === 2) return shuffle([name, ...names].flatMap(x => [`${x}, ${total}${unit}`, `${x}, ${other}${unit}`]).filter(x => x !== card.a)).slice(0, n);
+  }
+  const right = new Set([card.a, ...(card.alt || [])]);
+  let list = shuffle([...new Set(known)]);
+  const at = firstNumber(card.a);
+  // From a big pool of real answers, favour the closest ones.
+  if (known === pool && !Number.isNaN(at) && !/[A-Z]/.test(card.a)) {
+    list = shuffle(list.sort((x, y) => Math.abs(firstNumber(x) - at) - Math.abs(firstNumber(y) - at)).slice(0, n + 3));
+  }
+  if (list.length < n) list = list.concat(nearMisses(card, n + 3).filter(x => !check(card, x).ok));
+  return [...new Set(list)].filter(x => !right.has(x)).slice(0, n);
+}
+
+export const hasChoices = c => !isList(c) && (c.wrong?.length > 0 || (db.pools[c.pool]?.size || 0) > 3 || nearMisses(c).length > 2);
 
 const MONTHS = 'january february march april may june july august september october november december'.split(' ');
 const STATES = {

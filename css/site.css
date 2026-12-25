@@ -2,7 +2,7 @@
 @font-face{font-family:Besley;src:url(../fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Schibsted Grotesk";src:url(../fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:"Schibsted Grotesk";src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light;--paper:#F7F6F2;--ink:#181816;--soft:#5b5a54;--line:#181816;--hair:#cfccc2;--blue:#00539B;--navy:#012169;--gut:clamp(18px,5vw,76px);--display:Besley,Rockwell,Georgia,serif;--text:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light;--paper:#E0E1DD;--ink:#181816;--soft:#50504b;--line:#181816;--hair:#adaea8;--blue:#00539B;--navy:#012169;--gut:clamp(18px,5vw,76px);--display:Besley,Rockwell,Georgia,serif;--text:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--text);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}

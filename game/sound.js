@@ -1,7 +1,5 @@
 // Small synthesized sounds, no audio files.
 let ctx = null, noise = null;
-/** The shared audio context, null until the first click. */
-export const audio = () => ({ ctx, noise });
 export const sound = {
   on: true,
   /** Browsers only allow audio after a click or key press, so call this from one. */

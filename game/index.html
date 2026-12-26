@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cameron shootout</title>
-<meta name="claude:search" content="A retro pixel-art basketball trivia game set in Cameron Indoor Stadium. Pick a teammate or topic, then type the answer to a Duke basketball question before the ten-second shot clock runs out, and your player takes a two, a three or a dunk while the crowd reacts. Endless play with a streak counter and chiptune music, or your own songs. Includes a panel for adjusting the clock, topics, difficulty and player. Also called a trivia shooter or arcade quiz.">
+<meta name="claude:search" content="A retro pixel-art basketball trivia game set in Cameron Indoor Stadium. Pick a teammate or topic, then type the answer to a Duke basketball question before the ten-second shot clock runs out, and your player takes a two, a three or a dunk while the crowd reacts. Endless play with a streak counter. Includes a panel for adjusting the clock, topics, difficulty and player. Also called a trivia shooter or arcade quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -57,8 +57,6 @@ select{width:100%;height:46px;border:3px solid #fff;background:var(--navy);paddi
 input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#ff7a2f}
 input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
 #set-number{width:74px;height:46px;border:3px solid #fff;background:#fff;color:#0a1030;text-align:center;font-weight:700}
-.own{border-top:2px solid #24468f;padding:9px 0}.own p{margin:0 0 8px;color:var(--ice)}#songnote:empty{display:none}#files{width:100%;font-size:20px}#files::file-selector-button{font:inherit;color:#fff;background:var(--duke);border:3px solid #fff;min-height:44px;padding:0 12px;margin-right:12px;cursor:pointer}
-#songs{list-style:none;margin:0;padding:0}#songs li{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;overflow-wrap:anywhere}
 #tune .row{margin-top:12px}#copied{margin:10px 0 0;min-height:1.35em;color:var(--ice);overflow-wrap:anywhere}
 @media(max-width:640px){
  header{padding:8px 12px 10px}.board{grid-template:"main main main" auto "score run clock" auto / 1fr 1fr 1fr;gap:8px}
@@ -103,9 +101,6 @@ input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
  <div class="head"><h2 id="tuneh">Adjust the game</h2><button id="close" class="plain">Done</button></div>
  <label>Teammate <select id="set-who"></select></label>
  <label>Topic <select id="set-topic"></select></label>
- <label>Music <select id="set-music"><option value="mix">All three tunes</option><option value="bounce">Crazie bounce</option><option value="march">Sideline march</option><option value="chant">Let's go Duke claps</option><option value="mine">My songs</option><option value="off">Off</option></select></label>
- <label for="set-volume">Music volume <output id="out-volume"></output><input id="set-volume" type="range" min="0" max="100" step="5"></label>
- <div class="own"><p>Add songs from this device, such as Every time we touch. They stay in this browser.</p><input id="files" type="file" accept="audio/*" multiple aria-label="Add songs from this device"><p id="songnote" role="status"></p><ul id="songs"></ul></div>
  <label for="set-secs">Shot clock <output id="out-secs"></output><input id="set-secs" type="range" min="5" max="30"></label>
  <label for="set-dunk">Dunk if answered <output id="out-dunk"></output><input id="set-dunk" type="range" min="0" max="10"></label>
  <label for="set-shots">Game length <output id="out-shots"></output><input id="set-shots" type="range" min="0" max="50"></label>

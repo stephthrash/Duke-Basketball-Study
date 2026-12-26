@@ -3,10 +3,9 @@ import { shuffle } from './grade.js';
 import { pointsFor, hintFor, right, answerOf } from './rules.js';
 import { makeScene, SPOTS } from './scene.js';
 import { sound } from './sound.js';
-import { music } from './music.js';
 
 const $ = id => document.getElementById(id);
-const DEFAULTS = { who: 'all', topic: 'all', secs: 10, shots: 0, dunk: 4, music: 'mix', volume: 50, threes: 50, pace: 100, reveal: 25, crowd: 100, strict: false, sound: true, kit: 'white', number: '6', skin: 2 };
+const DEFAULTS = { who: 'all', topic: 'all', secs: 10, shots: 0, dunk: 4, threes: 50, pace: 100, reveal: 25, crowd: 100, strict: false, sound: true, kit: 'white', number: '6', skin: 2 };
 const KEY = 'cameron-shootout';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const saved = read();
@@ -49,7 +48,7 @@ function start(only) {
   play();
 }
 function play() {
-  $('cover').hidden = true; $('end').hidden = false; music.wake();
+  $('cover').hidden = true; $('end').hidden = false;
   box.focus({ preventScroll: true });
   next();
 }
@@ -150,8 +149,6 @@ let then = 0;
 function frame(now) {
   const dt = Math.min(0.25, (now - then) / 1000 || 0); then = now;
   // Small fixed steps keep the ball's path the same on slow and fast screens.
-  music.run(!document.hidden && set.sound && (phase !== 'menu' || $('tune').open));
-  scene.beat(music.beat());
   if (!paused()) { for (let t = dt; t > 1e-4; t -= 1 / 60) tick(Math.min(t, 1 / 60)); scene.draw(); }
   requestAnimationFrame(frame);
 }
@@ -180,14 +177,13 @@ $('go').addEventListener('click', () => { if (G && !G.over && phase === 'menu') 
 $('again').addEventListener('click', () => start(G.misses.map(m => db.cards.find(c => c.id === m.id)).filter(Boolean)));
 
 /* ---------- adjusting ---------- */
-const FIELDS = ['who', 'topic', 'music', 'volume', 'secs', 'dunk', 'shots', 'threes', 'pace', 'reveal', 'crowd', 'strict', 'sound', 'kit', 'number', 'skin'];
+const FIELDS = ['who', 'topic', 'secs', 'dunk', 'shots', 'threes', 'pace', 'reveal', 'crowd', 'strict', 'sound', 'kit', 'number', 'skin'];
 const LABEL = {
-  secs: v => `${v} seconds`, dunk: v => (v ? `under ${v} seconds` : 'Never'), volume: v => `${v}%`, shots: v => (v ? `${v} shots` : 'No limit'), threes: v => `${v}% threes`, pace: v => `${v}% speed`,
+  secs: v => `${v} seconds`, dunk: v => (v ? `under ${v} seconds` : 'Never'), shots: v => (v ? `${v} shots` : 'No limit'), threes: v => `${v}% threes`, pace: v => `${v}% speed`,
   reveal: v => `${(v / 10).toFixed(1)} seconds`, crowd: v => (v ? `${v}% full` : 'Empty gym'), skin: () => '',
 };
 function apply() {
   Object.assign(scene.look, { number: set.number, skin: set.skin, kit: set.kit, crowd: set.crowd });
-  music.set(set.music, set.volume);
   sound.on = set.sound; $('mute').textContent = set.sound ? 'Sound on' : 'Sound off'; $('mute').setAttribute('aria-pressed', set.sound);
   for (const f of FIELDS) {
     const el = $(`set-${f}`);
@@ -230,7 +226,7 @@ for (const f of FIELDS) $(`set-${f}`).addEventListener('input', e => change(f, e
 $('pick').addEventListener('input', e => change('topic', e.target.value));
 $('pickwho').addEventListener('input', e => change('who', e.target.value));
 $('mute').addEventListener('click', () => { sound.wake(); change('sound', !set.sound); if (!$('cover').hidden) return; box.focus({ preventScroll: true }); });
-$('open').addEventListener('click', () => { sound.wake(); music.wake(); $('tune').showModal(); });
+$('open').addEventListener('click', () => { sound.wake(); $('tune').showModal(); });
 $('close').addEventListener('click', () => $('tune').close());
 $('tune').addEventListener('click', e => { if (e.target === $('tune')) $('tune').close(); });
 $('tune').addEventListener('close', () => { if ($('cover').hidden) box.focus({ preventScroll: true }); });
@@ -239,25 +235,6 @@ $('copy').addEventListener('click', async () => {
   const diff = FIELDS.filter(f => set[f] !== DEFAULTS[f]).map(f => `${f}: ${set[f]}`).join(', ') || 'all defaults';
   const line = `Shootout settings: ${diff}`;
   try { await navigator.clipboard.writeText(line); $('copied').textContent = 'Copied. Paste it to Claude.'; } catch { $('copied').textContent = line; }
-});
-
-/* ---------- your own songs ---------- */
-function listSongs() {
-  $('songs').replaceChildren(...music.songs().map(s => {
-    const li = document.createElement('li'), n = document.createElement('span'), b = document.createElement('button');
-    n.textContent = s.name; b.textContent = 'Remove'; b.className = 'plain'; b.setAttribute('aria-label', `Remove ${s.name}`);
-    b.addEventListener('click', async () => { await music.remove(s.id); listSongs(); if (!music.songs().length && set.music === 'mine') change('music', 'mix'); });
-    li.append(n, b); return li;
-  }));
-  $('set-music').querySelector('[value=mine]').disabled = !music.songs().length;
-}
-$('files').addEventListener('change', async e => {
-  const files = [...e.target.files];
-  e.target.value = '';
-  if (!files.length) return;
-  const kept = await music.add(files);
-  $('songnote').textContent = kept ? 'Saved in this browser.' : 'Added for now. This browser would not save it, so add it again next time.';
-  listSongs(); change('music', 'mine');
 });
 
 /* ---------- layout ---------- */
@@ -281,8 +258,6 @@ async function boot(data) {
   if (data?.G && !data.G.over && db.cards.some(c => c.id === data.G.card?.id)) {
     G = data.G; deal(); $('title').textContent = 'Game paused'; $('blurb').textContent = `You have ${G.score} points. Pick up where you left off.`; $('go').textContent = 'Keep playing'; $('pickrow').hidden = true;
   }
-  await music.load(); listSongs();
-  if (set.music === 'mine' && !music.songs().length) set.music = 'mix';
   apply(); stats(); $('go').disabled = false; $('go').focus({ preventScroll: true });
   watchStage.observe($('stage')); fit();
   requestAnimationFrame(frame);

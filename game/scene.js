@@ -168,7 +168,7 @@ export function makeScene(canvas, sound) {
   for (const s of [-1, 1]) for (let r = 4; r >= 0; r--) for (let z = -6; z < 36; z += 2.6) sides.push({ ...fan(s * (33 + r * 2.4), 2 + r * 2, z), side: s });
   sides.sort((a, b) => a.z - b.z || Math.abs(b.x) - Math.abs(a.x));
 
-  let mood = 'calm', moodAt = 0, beat = null;
+  let mood = 'calm', moodAt = 0;
   const setMood = m => { mood = m; moodAt = clock; };
 
   // One student stands in the front row with a bigger sign than anyone else.
@@ -190,9 +190,7 @@ export function makeScene(canvas, sound) {
     if (x < -20 || x > W + 20) return;
     const t = still.matches ? 0 : clock * f.pace + f.beat;
     const hop = { calm: 0.12, ask: 0.35, hush: 0, cheer: 1.5, groan: 0 }[mood];
-    // With a tune playing, everyone hops on the beat.
-    if (beat !== null && !still.matches && mood !== 'groan') y -= Math.abs(Math.sin((beat + (f.r > 0.5 ? 0.5 : 0)) * Math.PI)) * Math.max(hop, 0.3) * u;
-    else y -= Math.abs(Math.sin(t)) * hop * u;
+    y -= Math.abs(Math.sin(t)) * hop * u;
     const w = 1.75 * u, hw = 1.12 * u, bodyTop = y - 3.4 * u, headTop = bodyTop - 1.2 * u, aw = Math.max(2, 0.5 * u);
     const arm = f.painted ? f.skin : f.shirt === C.white ? f.skin : f.shirt;
     const wave = Math.sin(t * 1.4) * 0.35 * u;
@@ -463,7 +461,6 @@ export function makeScene(canvas, sound) {
 
   return {
     look,
-    beat: b => { beat = b; },
     size(cssW, cssH) {
       const dpr = window.devicePixelRatio || 1;
       const px = Math.max(1, Math.round(cssH * dpr / 270));

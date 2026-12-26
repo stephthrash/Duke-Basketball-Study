@@ -1,6 +1,6 @@
 # Duke tenting test
 
-A study site for the January 6, 2027 tenting test: Flashcards, Learn, Test and Match, filtered by topic and by person.
+A study site for the January 6, 2027 tenting test: Flashcards, Learn, Test, Shootout and Match, filtered by topic and by person.
 Plain HTML, CSS and JavaScript. Nothing to install and no build step.
 
 ## Put it online with GitHub Pages
@@ -55,8 +55,9 @@ By hand: `data/cards.json` holds one card per line.
 
 ## Other files
 
+- `game/`: the Shootout. It reads the same cards as the rest of the site, so card changes show up there on their own. `rules.js` decides which cards suit a ten-second question and which are worth two or three; `scene.js` draws the court, crowd (signs included) and player; `game.js` runs the game.
 - `data/people.json`: the names in the menu. `owners` in `data/sets.json` decides who sees which topic.
 - `data/gaps.json`: the "Couldn't find" list on the To confirm page. Delete a line once it's settled.
-- `fonts/`: Besley and Schibsted Grotesk, both under the SIL Open Font License (included).
+- `fonts/`: Besley, Schibsted Grotesk, VT323 and Press Start 2P, all under the SIL Open Font License (included).
 
 Progress, stars and best times are saved in each person's own browser. There is no shared leaderboard.

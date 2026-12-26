@@ -22,6 +22,8 @@ export function home() {
   const only = store.scope.only || '';
   const best = store.times.find(t => t.v === 2 && t.who === store.who);
   const days = Math.round((new Date(2027, 0, 6) - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  let streak = 0;
+  try { streak = JSON.parse(localStorage.getItem('cameron-shootout'))?.bestRun || 0; } catch { /* no saved games */ }
   const left = days > 0 ? `${days} day${days === 1 ? '' : 's'}` : days === 0 ? 'Today' : 'Done';
   const when = days < 0 ? 'The test was January 6, 2027.' : `The test is Wednesday, January 6 at 9 PM.${new Date() < new Date(2027, 0, 3, 12) ? ' Tent registration opens January 1 at noon.' : ''}`;
 
@@ -57,6 +59,7 @@ export function home() {
       <li><a href="#learn"><strong>Learn</strong><em>${plural(cards.length - made, 'card')} left</em><span>Starts with multiple choice, then makes you recall and write it. Misses come back.</span></a></li>
       <li><a href="#flashcards"><strong>Flashcards</strong><em></em><span>Flip, shuffle, star, or have them read aloud.</span></a></li>
       <li><a href="#test"><strong>Test</strong><em>60 minutes</em><span>Set up like the real one, where wrong answers cost points.</span></a></li>
+      <li><a href="game/"><strong>Shootout</strong><em>${streak ? `Best streak ${streak}` : ''}</em><span>A retro arcade game. Answer in 10 seconds to shoot, or in under 4 to dunk.</span></a></li>
       <li><a href="#match"><strong>Match</strong><em>${best ? `Best ${best.t.toFixed(1)}s` : ''}</em><span>Pair questions with answers against the clock. Decoys included.</span></a></li>
     </ul>
   </section>`);

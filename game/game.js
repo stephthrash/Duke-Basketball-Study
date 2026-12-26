@@ -1,6 +1,8 @@
-import { db, load } from './data.js';
-import { shuffle } from './grade.js';
-import { pointsFor, hintFor, right, answerOf } from './rules.js';
+// The shootout: a ten-second question, then a shot. Uses the site's cards, marking and selected person.
+import { db, load } from '../js/data.js';
+import { store, save as saveSite } from '../js/store.js';
+import { shuffle } from '../js/grade.js';
+import { quick, pointsFor, hintFor, right, answerOf } from './rules.js';
 import { makeScene, SPOTS } from './scene.js';
 import { sound } from './sound.js';
 
@@ -9,27 +11,27 @@ const DEFAULTS = { who: 'all', topic: 'all', secs: 10, shots: 0, dunk: 4, threes
 const KEY = 'cameron-shootout';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const saved = read();
-const set = { ...DEFAULTS, ...saved.set };
-// Games were 12 shots before endless play became the default.
-if (saved.set && saved.v !== 2) set.shots = 0;
+// The person comes from the site's own menu, so both always agree.
+const set = { ...DEFAULTS, ...saved.set, who: store.who };
 let best = saved.best || 0, bestRun = saved.bestRun || 0;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ v: 2, set, best, bestRun })); } catch { /* private browsing */ } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ set, best, bestRun })); } catch { /* private browsing */ } };
 
 const scene = makeScene($('court'), sound);
 const box = $('answer');
 let G = null;          // the game being played
 let phase = 'menu';    // menu, walk, ask, shoot, show, over
+let cards = [];        // the site's cards that suit a quick question
 let left = 0, wait = 0, lastSpot = null, decks = {};
 
 /* ---------- questions ---------- */
 const mySets = () => db.sets.filter(s => set.who === 'all' || s.owners.includes(set.who));
 const inTopic = () => {
   const ids = new Set(mySets().filter(s => set.topic === 'all' || s.group === set.topic || s.id === set.topic).map(s => s.id));
-  return db.cards.filter(c => ids.has(c.set));
+  return cards.filter(c => ids.has(c.set));
 };
 function deal(only) {
-  const cards = shuffle(only || inTopic());
-  decks = { 2: cards.filter(c => pointsFor(c) === 2), 3: cards.filter(c => pointsFor(c) === 3) };
+  const deck = shuffle(only || inTopic());
+  decks = { 2: deck.filter(c => pointsFor(c) === 2), 3: deck.filter(c => pointsFor(c) === 3) };
 }
 function draw() {
   if (!decks[2].length && !decks[3].length) deal();
@@ -45,9 +47,6 @@ function start(only) {
   sound.wake();
   G = { score: 0, n: 0, made: 0, streak: 0, run: 0, dunks: 0, misses: [], total: only ? only.length : set.shots, replay: !!only };
   deal(only);
-  play();
-}
-function play() {
   $('cover').hidden = true; $('end').hidden = false;
   box.focus({ preventScroll: true });
   next();
@@ -173,7 +172,7 @@ $('end').addEventListener('click', () => {
   if (phase !== 'show' && phase !== 'over') G.n -= 1;
   finish();
 });
-$('go').addEventListener('click', () => { if (G && !G.over && phase === 'menu') { sound.wake(); G.n -= 1; play(); } else start(); });
+$('go').addEventListener('click', () => start());
 $('again').addEventListener('click', () => start(G.misses.map(m => db.cards.find(c => c.id === m.id)).filter(Boolean)));
 
 /* ---------- adjusting ---------- */
@@ -195,7 +194,7 @@ function apply() {
 }
 /** Fills both topic menus with the chosen person's topics. */
 function topics() {
-  const has = s => db.cards.some(c => c.set === s.id), mine = mySets().filter(has);
+  const has = s => cards.some(c => c.set === s.id), mine = mySets().filter(has);
   for (const id of ['pick', 'set-topic']) {
     const name = db.people.find(p => p.id === set.who)?.name;
     $(id).replaceChildren(new Option(name ? `All of ${name}'s topics` : 'Every topic', 'all'));
@@ -211,12 +210,13 @@ function topics() {
 }
 /** Says how many questions are in play, and which of a person's topics have none yet. */
 function cover() {
-  const none = set.who === 'all' || set.topic !== 'all' ? [] : mySets().filter(s => !db.cards.some(c => c.set === s.id));
+  const none = set.who === 'all' || set.topic !== 'all' ? [] : mySets().filter(s => !cards.some(c => c.set === s.id));
+  $('go').disabled = !inTopic().length;
   $('covers').textContent = `${inTopic().length} questions.${none.length ? ` ${none.length} of these topics ${none.length === 1 ? 'has' : 'have'} none yet: ${none.map(s => s.title).join('; ')}.` : ''}`;
 }
 function change(f, raw) {
   set[f] = f === 'number' ? String(raw).replace(/\D/g, '').slice(0, 2) : typeof DEFAULTS[f] === 'number' ? +raw : raw;
-  if (f === 'who') { set.topic = 'all'; topics(); }
+  if (f === 'who') { store.who = raw; store.scope = {}; saveSite(); set.topic = 'all'; topics(); }
   if ((f === 'topic' || f === 'who') && G && !G.over) deal();
   if (f === 'shots' && G && !G.over && !G.replay) G.total = set.shots;
   if (f === 'secs') left = Math.min(left, set.secs);
@@ -250,17 +250,13 @@ window.visualViewport?.addEventListener('resize', fit);
 const watchStage = new ResizeObserver(fit);
 
 /* ---------- start ---------- */
-async function boot(data) {
-  try { await load(); } catch (e) { $('blurb').textContent = `The questions didn't load (${e.message}). Reload the page to try again.`; return; }
+async function boot() {
+  try { await load(); cards = db.cards.filter(quick); } catch (e) { $('blurb').textContent = `The questions didn't load (${e.message}). Reload the page to try again.`; return; }
   for (const id of ['pickwho', 'set-who']) $(id).append(new Option('Everyone', 'all'), ...db.people.map(p => new Option(p.name, p.id)));
   if (!db.people.some(p => p.id === set.who)) set.who = 'all';
   topics();
-  if (data?.G && !data.G.over && db.cards.some(c => c.id === data.G.card?.id)) {
-    G = data.G; deal(); $('title').textContent = 'Game paused'; $('blurb').textContent = `You have ${G.score} points. Pick up where you left off.`; $('go').textContent = 'Keep playing'; $('pickrow').hidden = true;
-  }
-  apply(); stats(); $('go').disabled = false; $('go').focus({ preventScroll: true });
+  apply(); stats(); $('go').focus({ preventScroll: true });
   watchStage.observe($('stage')); fit();
   requestAnimationFrame(frame);
 }
-window.claude?.hot?.snapshot?.(() => ({ G }));
-if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
+boot();

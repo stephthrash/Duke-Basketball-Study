@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base href="../">
 <title>Cameron shootout</title>
 <meta name="claude:search" content="A retro pixel-art basketball trivia game set in Cameron Indoor Stadium. Pick a teammate or topic, then type the answer to a Duke basketball question before the ten-second shot clock runs out, and your player takes a two, a three or a dunk while the crowd reacts. Endless play with a streak counter. Includes a panel for adjusting the clock, topics, difficulty and player. Also called a trivia shooter or arcade quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
+@font-face{font-family:"VT323";src:url(fonts/vt323-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"VT323";src:url(fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{color-scheme:dark;--duke:#00539B;--navy:#012169;--deep:#01133d;--ice:#cfe0f5;--red:#ff4b40;--wood:#e3a963;--arcade:"Press Start 2P",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -38,7 +41,7 @@ form{position:relative}
 #stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:manipulation}
 #court{position:absolute;left:0;top:0;image-rendering:pixelated}
 .tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3}
-.tools button{background:var(--navy);border:3px solid #fff;font-size:21px}.tools button:hover{background:var(--duke)}
+.tools button,.tools a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;text-decoration:none;background:var(--navy);border:3px solid #fff;font-size:21px}.tools button:hover,.tools a:hover{background:var(--duke)}
 #cover{position:absolute;inset:0;z-index:2;overflow:auto;display:grid;place-items:center;padding:14px 14px 70px;background:#01133d59}
 .card{width:min(560px,100%);background:var(--duke);border:5px solid #fff;outline:5px solid var(--navy);padding:20px 24px 22px}
 .card h1{margin:0;font:clamp(24px,5vw,34px)/1.25 var(--arcade);letter-spacing:-.05em}
@@ -61,7 +64,7 @@ input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
 @media(max-width:640px){
  header{padding:8px 12px 10px}.board{grid-template:"main main main" auto "score run clock" auto / 1fr 1fr 1fr;gap:8px}
  .lamp{display:flex;justify-content:center;align-items:center;gap:7px;font-size:18px;border-width:3px;padding:2px}
- .tools{top:8px;bottom:auto;right:8px}.tools button{font-size:19px;padding:0 10px}#cover{padding:62px 12px 16px}
+ .tools{top:8px;bottom:auto;right:8px}.tools button,.tools a{font-size:19px;padding:0 8px}.tools{gap:5px}#cover{padding:62px 12px 16px}
  #q{font-size:25px}main{gap:4px}#verdict{font-size:23px}#verdict.long{font-size:17px}.lamp.s,.lamp.r{font-size:18px;padding:2px}.lamp.s small,.lamp.r small{margin:0}.lamp small{margin:0;font-size:18px}.card{padding:16px 18px}
 }
 @media(max-height:560px){.lamp{font-size:32px}.card h1{font-size:24px}#q{font-size:24px}main{gap:3px}#answer{height:44px}}
@@ -95,7 +98,7 @@ input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
   <div class="row"><button id="go" class="go" disabled>Tip off</button><button id="again" class="plain" hidden>Replay my misses</button></div>
   <ul id="misses"></ul>
  </div></div>
- <div class="tools"><button id="end" hidden>End game</button><button id="mute">Sound on</button><button id="open">Adjust</button></div>
+ <div class="tools"><a href="#home">Study site</a><button id="end" hidden>End game</button><button id="mute">Sound on</button><button id="open">Adjust</button></div>
 </div>
 <dialog id="tune" aria-labelledby="tuneh">
  <div class="head"><h2 id="tuneh">Adjust the game</h2><button id="close" class="plain">Done</button></div>
@@ -116,6 +119,6 @@ input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
  <div class="row"><button id="copy" class="plain">Copy my settings</button><button id="reset" class="plain">Reset</button></div>
  <p id="copied" role="status"></p>
 </dialog>
-<script type="module" src="./game.js"></script>
+<script type="module" src="game/game.js"></script>
 </body>
 </html>

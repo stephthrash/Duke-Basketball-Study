@@ -1,5 +1,5 @@
 // Which cards suit a ten-second question, and what each one is worth.
-import { kindOf, partsOf, isList, check } from './grade.js';
+import { kindOf, partsOf, isList, check } from '../js/grade.js';
 
 /** Lists play as "name any one", when every item is a plain name or year. */
 const plain = x => /^\d{4}$/.test(x) || !/[\d,:]/.test(x);

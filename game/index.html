@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cameron shootout</title>
+<meta name="claude:search" content="A retro pixel-art basketball trivia game set in Cameron Indoor Stadium. Type the answer to a Duke basketball question before the ten-second shot clock runs out, and your player takes a two or a three while the crowd reacts. Includes a panel for adjusting the clock, topics, difficulty and player. Also called a trivia shooter or arcade quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<style>
+:root{color-scheme:dark;--duke:#00539B;--navy:#012169;--deep:#01133d;--ice:#cfe0f5;--red:#ff4b40;--wood:#e3a963;--arcade:"Press Start 2P",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--deep);color:#fff;font:22px/1.2 VT323,ui-monospace,Menlo,monospace}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{background:var(--navy);border-bottom:4px solid #fff;padding:10px 16px 12px}
+.board{max-width:1100px;margin:auto;display:grid;grid-template:"score main clock" auto / 104px minmax(0,1fr) 104px;gap:16px;align-items:stretch}
+.lamp{background:#0a0d1c;border:4px solid #fff;display:grid;place-content:center;text-align:center;font:40px/1.1 var(--arcade);letter-spacing:-.06em}
+.lamp small{font:20px/1 VT323,monospace;letter-spacing:0;margin-top:6px;color:var(--ice)}
+#clock{color:var(--red)}#clock.low{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.lamp.s{grid-area:score}.lamp.c{grid-area:clock}
+main{grid-area:main;display:grid;grid-template-rows:auto minmax(2.4em,auto) auto auto;gap:6px}
+.line{display:flex;gap:4px 18px;font-size:20px;color:var(--ice);flex-wrap:wrap;min-height:1.35em}
+#worth{color:#fff}#streak{color:#ff9a5c}
+#q{margin:0;font-size:clamp(25px,3.3vw,35px);font-weight:400;line-height:1;align-self:center;text-wrap:balance}
+#q.soft{color:var(--ice);font-weight:400}
+form{position:relative}
+#answer{display:block;width:100%;height:50px;padding:0 14px;border:4px solid var(--wood);background:#fff;color:#0a1030;font-size:30px;caret-color:var(--duke)}
+#answer::placeholder{color:#59658a;font-weight:400;opacity:1}#answer:focus{outline:0;border-color:#ff8a3c}
+#verdict{position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font-size:28px;line-height:.9;pointer-events:none}
+#verdict:empty{display:none}#verdict.good{background:#fff;color:var(--duke);border:4px solid var(--duke)}#verdict.bad{background:#8f1717;border:4px solid #fff}
+.track{height:8px;background:#0a0d1c}#bar{height:100%;background:var(--red);transform-origin:0 50%}
+#stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:manipulation}
+#court{position:absolute;left:0;top:0;image-rendering:pixelated}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3}
+.tools button{background:var(--navy);border:3px solid #fff;font-size:21px}.tools button:hover{background:var(--duke)}
+#cover{position:absolute;inset:0;z-index:2;overflow:auto;display:grid;place-items:center;padding:14px 14px 70px;background:#01133d59}
+.card{width:min(560px,100%);background:var(--duke);border:5px solid #fff;outline:5px solid var(--navy);padding:20px 24px 22px}
+.card h1{margin:0;font:clamp(24px,5vw,34px)/1.25 var(--arcade);letter-spacing:-.05em}
+.card p{margin:10px 0 14px;max-width:46ch}
+#pickrow{display:grid;gap:4px;margin-bottom:14px}
+select{width:100%;height:46px;border:3px solid #fff;background:var(--navy);padding:0 10px}
+.go{background:#ff7a2f;color:#0a1030;border:4px solid #fff;font-size:29px;min-height:54px;padding:0 26px}.go:hover{background:#ff9a5c}.go:disabled{opacity:.5}
+.plain{border:3px solid #fff;background:var(--navy)}.plain:hover{background:var(--deep)}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row .plain{min-height:54px}
+#misses{list-style:none;margin:16px 0 0;padding:0}#misses li{display:grid;padding:9px 0;border-top:2px solid #4a8bc6;font-size:22px}#misses strong{font-weight:400;color:#ffd0ad}#misses em{font-style:normal;color:var(--ice);font-size:20px}
+#tune{border:5px solid #fff;background:var(--navy);color:#fff;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);margin:12px 12px 12px auto;padding:18px 20px 20px;overflow:auto}
+#tune::backdrop{background:#01133d99}
+#tune h2{margin:0;font-size:34px;font-weight:400;line-height:1}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#tune label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0;align-items:center;border-top:2px solid #24468f}
+#tune output{color:var(--ice)}#tune select{width:auto;max-width:230px}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:#ff7a2f}
+input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
+#set-number{width:74px;height:46px;border:3px solid #fff;background:#fff;color:#0a1030;text-align:center;font-weight:700}
+#tune .row{margin-top:12px}#copied{margin:10px 0 0;min-height:1.35em;color:var(--ice);overflow-wrap:anywhere}
+@media(max-width:640px){
+ header{padding:8px 12px 10px}.board{grid-template:"main main" auto "score clock" auto / 1fr 1fr;gap:8px}
+ .lamp{display:flex;justify-content:center;align-items:center;gap:10px;font-size:20px;border-width:3px;padding:2px}
+ .tools{top:8px;bottom:auto;right:8px}.tools button{font-size:19px;padding:0 10px}#cover{padding:62px 12px 16px}
+ #q{font-size:25px}main{gap:4px}#verdict{font-size:23px}.lamp small{margin:0}.card{padding:16px 18px}
+}
+@media(max-height:560px){.lamp{font-size:32px}.card h1{font-size:24px}#q{font-size:24px}main{gap:3px}#answer{height:44px}}
+@media(max-height:560px) and (max-width:640px){.lamp{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#clock.low{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="board">
+  <div class="lamp s"><span id="score">0</span><small>points</small></div>
+  <main>
+   <div class="line"><span id="worth"></span><span id="count"></span><span id="streak"></span></div>
+   <p id="q" class="soft" aria-live="polite">Answer to shoot</p>
+   <form id="form" autocomplete="off">
+    <input id="answer" type="text" aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <div id="verdict" role="status"></div>
+   </form>
+   <div class="track"><div id="bar"></div></div>
+  </main>
+  <div class="lamp c"><span id="clock">10</span><small>seconds</small></div>
+ </div>
+</header>
+<div id="stage">
+ <canvas id="court" role="img" aria-label="Your player facing the basket in Cameron Indoor Stadium, with the Cameron Crazies behind the baseline"></canvas>
+ <div id="cover"><div class="card">
+  <h1 id="title">Cameron shootout</h1>
+  <p id="blurb">Type the answer and press Enter to shoot. Easier questions are twos, harder ones are threes, and the shot clock is running.</p>
+  <label id="pickrow">Topic <select id="pick"></select></label>
+  <div class="row"><button id="go" class="go" disabled>Tip off</button><button id="again" class="plain" hidden>Replay my misses</button></div>
+  <ul id="misses"></ul>
+ </div></div>
+ <div class="tools"><button id="mute">Sound on</button><button id="open">Adjust</button></div>
+</div>
+<dialog id="tune" aria-labelledby="tuneh">
+ <div class="head"><h2 id="tuneh">Adjust the game</h2><button id="close" class="plain">Done</button></div>
+ <label>Topic <select id="set-topic"></select></label>
+ <label for="set-secs">Shot clock <output id="out-secs"></output><input id="set-secs" type="range" min="5" max="30"></label>
+ <label for="set-shots">Game length <output id="out-shots"></output><input id="set-shots" type="range" min="0" max="50"></label>
+ <label for="set-threes">Mix of questions <output id="out-threes"></output><input id="set-threes" type="range" min="0" max="100" step="5"></label>
+ <label for="set-pace">Running and shooting <output id="out-pace"></output><input id="set-pace" type="range" min="50" max="250" step="10"></label>
+ <label for="set-reveal">Time to read a missed answer <output id="out-reveal"></output><input id="set-reveal" type="range" min="10" max="80"></label>
+ <label for="set-crowd">Cameron Crazies <output id="out-crowd"></output><input id="set-crowd" type="range" min="0" max="100" step="5"></label>
+ <label>Exact spelling on roster questions <input id="set-strict" type="checkbox"></label>
+ <label>Sound <input id="set-sound" type="checkbox"></label>
+ <label>Jersey <select id="set-kit"><option value="white">White</option><option value="blue">Blue</option></select></label>
+ <label>Jersey number <input id="set-number" type="text" inputmode="numeric" maxlength="2"></label>
+ <label for="set-skin">Skin tone <output id="out-skin"></output><input id="set-skin" type="range" min="0" max="4"></label>
+ <div class="row"><button id="copy" class="plain">Copy my settings</button><button id="reset" class="plain">Reset</button></div>
+ <p id="copied" role="status"></p>
+</dialog>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ const C = {
   duke: '#00539B', navy: '#012169', deep: '#01164a', white: '#ffffff', ice: '#cfe0f5', ink: '#0a1030',
   wood: '#e3a963', wood2: '#d99c55', woodDark: '#b97a3a', rim: '#f0561d', ball: '#e8772e', ballDark: '#9c4413', gold: '#f3c64e', red: '#ff3b30',
 };
-const FONT = { 0: '75557', 1: '26227', 2: '71747', 3: '71717', 4: '55711', 5: '74717', 6: '74757', 7: '71111', 8: '75757', 9: '75717', A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11152', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644', Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247', '!': '22202', "'": '22000', '+': '02720', '-': '00700' };
+const FONT = { 0: '75557', 1: '26227', 2: '71747', 3: '71717', 4: '55711', 5: '74717', 6: '74757', 7: '71111', 8: '75757', 9: '75717', A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11152', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644', Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247', '!': '22202', "'": '22000', '+': '02720', '-': '00700', '*': '52500' };
 export const SKINS = ['#f6cfa8', '#e0a878', '#b97a4c', '#8a5532', '#5c3620'];
 const HAIR = ['#2a1a12', '#5b3518', '#b5762c', '#e8c46a', '#15131a', '#8c2f1b'];
 
@@ -168,8 +168,21 @@ export function makeScene(canvas, sound) {
   for (const s of [-1, 1]) for (let r = 4; r >= 0; r--) for (let z = -6; z < 36; z += 2.6) sides.push({ ...fan(s * (33 + r * 2.4), 2 + r * 2, z), side: s });
   sides.sort((a, b) => a.z - b.z || Math.abs(b.x) - Math.abs(a.x));
 
-  let mood = 'calm', moodAt = 0;
+  let mood = 'calm', moodAt = 0, beat = null;
   const setMood = m => { mood = m; moodAt = clock; };
+
+  // One student stands in the front row with a bigger sign than anyone else.
+  const heckler = { ...fan(-12.5, 3.4, -7.4), x: -12.5, r: 0, painted: false, letter: '', wig: null, band: true, skin: SKINS[1], shirt: C.white, sign: '' };
+  const HECKLE = ['F*CK ANDREJ', 'STOJAKOVIC'];
+  function drawHeckler() {
+    if (!look.crowd) return;
+    drawFan(heckler);
+    const [x, y0, u] = P(heckler.x, heckler.y, heckler.z);
+    const w = textW(HECKLE[0], 1) + 8, y = y0 - 6.2 * u - 17 + (still.matches ? 0 : Math.round(Math.sin(clock * 5)));
+    R(x - 1.25 * u, y + 14, 0.4 * u, 2.6 * u, heckler.skin); R(x + 0.85 * u, y + 14, 0.4 * u, 2.6 * u, heckler.skin);
+    R(x - w / 2 - 1, y - 1, w + 2, 19, C.ink); R(x - w / 2, y, w, 17, C.white);
+    text(HECKLE[0], x + 1, y + 2, '#c8101c'); text(HECKLE[1], x + 1, y + 10, C.navy);
+  }
 
   function drawFan(f) {
     if (f.r * 100 >= look.crowd || f.row >= rows) return;
@@ -177,7 +190,9 @@ export function makeScene(canvas, sound) {
     if (x < -20 || x > W + 20) return;
     const t = still.matches ? 0 : clock * f.pace + f.beat;
     const hop = { calm: 0.12, ask: 0.35, hush: 0, cheer: 1.5, groan: 0 }[mood];
-    y -= Math.abs(Math.sin(t)) * hop * u;
+    // With a tune playing, everyone hops on the beat.
+    if (beat !== null && !still.matches && mood !== 'groan') y -= Math.abs(Math.sin((beat + (f.r > 0.5 ? 0.5 : 0)) * Math.PI)) * Math.max(hop, 0.3) * u;
+    else y -= Math.abs(Math.sin(t)) * hop * u;
     const w = 1.75 * u, hw = 1.12 * u, bodyTop = y - 3.4 * u, headTop = bodyTop - 1.2 * u, aw = Math.max(2, 0.5 * u);
     const arm = f.painted ? f.skin : f.shirt === C.white ? f.skin : f.shirt;
     const wave = Math.sin(t * 1.4) * 0.35 * u;
@@ -220,7 +235,7 @@ export function makeScene(canvas, sound) {
   }
 
   /* ---------- hoop ---------- */
-  let net = 0, rattle = 0, shotClock = '';
+  let net = 0, rattle = 0, shake = 0, shotClock = '';
   function drawHoopBack() {
     const [bx, by, bu] = P(0, 0, -4);
     const [ax, ay] = P(0, 11, -4), [cx, cy, u] = P(0, 11, 4);
@@ -261,6 +276,13 @@ export function makeScene(canvas, sound) {
   const sparks = [];
   let pops = [];
 
+  const SOAR = 0.52;
+  /** Where the dunking hand is, from takeoff (0) to the rim (1). */
+  function dunkHand(k) {
+    if (me.move !== 'windmill') return [lerp(0.9, 0.6, k), lerp(4.6, 8, ease(Math.min(1, k * 1.5)))];
+    const a = lerp(-0.6, -Math.PI * 2, ease(k));
+    return [1.1 - Math.sin(a) * 1.7 - k * 0.4, 5.1 + Math.cos(a) * 2.9];
+  }
   const pose = p => { me.pose = p; me.at = clock; };
   const local = (l, h) => { const c = Math.cos(me.tilt), s = Math.sin(me.tilt); return [l * c + h * s, h * c - l * s]; };
 
@@ -277,6 +299,8 @@ export function makeScene(canvas, sound) {
     if (me.pose === 'happy') { const s = Math.sin(clock * 11); handL = [-1.5, 6.9 + s * 0.5]; handR = [1.5, 6.9 - s * 0.5]; legL = -0.2; legR = 0.2; }
     if (me.pose === 'sad') { headDip = 0.3; crouch = 0.35; handL = [-1.0, 6.0]; handR = [1.0, 6.0]; }
     if (me.pose === 'lost') { headDip = 0.15; handL = [-2.1, 3.9]; handR = [2.1, 3.9]; }
+    if (me.pose === 'soar') { const k = clamp(t / SOAR, 0, 1); handR = dunkHand(k); handL = me.move === 'two hands' ? [-handR[0], handR[1]] : [-1.9, 3.6 + k]; legL = 0.9 - k * 0.5; legR = -0.6; }
+    if (me.pose === 'hang') { const s = Math.sin(t * 13) * 0.3; handR = [-me.x + 0.15, 10 - me.jump]; handL = me.move === 'two hands' ? [-me.x - 0.6, 10 - me.jump] : [-1.8, 4.4 + s]; legL = 0.3 + s; legR = -0.3 + s; }
     const hip = 2.5 - crouch, sh = 4.75 - crouch, hx = turn * 0.2;
     const kit = look.kit === 'white' ? [C.white, '#cdd9ec', C.duke] : [C.duke, '#013f78', C.white];
     const skin = SKINS[look.skin], shade = ['#d8a67c', '#bb8456', '#945b34', '#693d21', '#432513'][look.skin];
@@ -330,6 +354,7 @@ export function makeScene(canvas, sound) {
   function step(dt) {
     clock += dt;
     net = Math.max(0, net - dt * 1.4);
+    shake = Math.max(0, shake - dt * 2.2);
     rattle = rattle ? (Math.abs(rattle) < 0.4 ? 0 : -rattle * 0.8) : 0;
     me.spin += (-70 * me.tilt - 5.5 * me.spin) * dt; me.tilt = clamp(me.tilt + me.spin * dt, -0.45, 0.45);
     const t = clock - me.at;
@@ -345,6 +370,12 @@ export function makeScene(canvas, sound) {
       if (ball.mode === 'held' && t > 0.3) release();
       if (t > 0.72) { me.jump = 0; me.spin += spread(1.2); pose('watch'); }
     } else if (me.pose === 'happy') me.jump = Math.abs(Math.sin(t * 7)) * 1.1;
+    else if (me.pose === 'soar') {
+      const k = clamp(t / SOAR, 0, 1);
+      me.jump = 3 * Math.sin(k * Math.PI / 2); me.z = lerp(11, 6.7, k);
+      if (k === 1) slam();
+    } else if (me.pose === 'hang') { me.jump = 2.9; if (t > 0.6) pose('fall'); }
+    else if (me.pose === 'fall') { me.jump = Math.max(0, 2.9 - 17 * t * t); if (!me.jump) { me.spin += spread(2); pose('happy'); } }
     else me.jump = 0;
 
     if (ball.mode === 'hand') {
@@ -352,6 +383,9 @@ export function makeScene(canvas, sound) {
       const [l, h] = local(1.55, 0.5 + up * 2.3);
       if (ball.last < 0 !== s < 0) sound.play('dribble');
       ball.last = s; ball.x = me.x + l; ball.y = h; ball.z = me.z + 0.5; ball.roll += dt * 3;
+    } else if (ball.mode === 'held' && me.pose === 'soar') {
+      const [l, h] = local(...dunkHand(clamp(t / SOAR, 0, 1)));
+      ball.x = me.x + (me.move === 'two hands' ? 0 : l); ball.y = h + 0.45 + me.jump; ball.z = me.z - 0.2;
     } else if (ball.mode === 'held') {
       const high = me.pose === 'air' ? 7.9 : lerp(3.4, 5.3, clamp(t / 0.2, 0, 1));
       const [l, h] = local(me.pose === 'air' ? 0.1 : 0.4, high);
@@ -367,7 +401,7 @@ export function makeScene(canvas, sound) {
       if (ball.y < 0.55 && ball.vy < 0) { ball.y = 0.55; if (ball.vy < -5) sound.play('dribble'); ball.vy *= -0.68; ball.vx *= 0.85; ball.vz *= 0.85; }
       if (ball.z < -5.5) { ball.z = -5.5; ball.vz = Math.abs(ball.vz) * 0.6; }
     }
-    if (ball.hot && ball.mode === 'flight') for (let i = 0; i < 2; i++) sparks.push({ x: ball.x + spread(0.3), y: ball.y + spread(0.3), z: ball.z, vx: spread(1), vy: 1 + Math.random() * 2, life: 0.45, c: pick(['#ff5a1f', '#ffb03a', '#ffe27a']), s: 3 });
+    if (ball.hot && (ball.mode === 'flight' || me.pose === 'soar')) for (let i = 0; i < 2; i++) sparks.push({ x: ball.x + spread(0.3), y: ball.y + spread(0.3), z: ball.z, vx: spread(1), vy: 1 + Math.random() * 2, life: 0.45, c: pick(['#ff5a1f', '#ffb03a', '#ffe27a']), s: 3 });
     for (const p of sparks) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.fall) p.vy -= p.fall * dt; }
     for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1);
     pops = pops.filter(p => clock - p.at < 1.5);
@@ -389,13 +423,22 @@ export function makeScene(canvas, sound) {
     f.done();
   }
 
+  function slam() {
+    pose('hang'); ball.mode = 'loose'; net = 1.3; rattle = 4; shake = still.matches ? 0 : 1;
+    Object.assign(ball, { x: 0, y: 10.2, z: HOOP.z, vx: spread(1.5), vy: -20, vz: 1.5 });
+    sound.play('slam'); setMood('cheer'); flight.done();
+  }
+
   /* ---------- frame ---------- */
   function draw() {
     if (!backdrop) paintBackdrop();
+    const jolt = shake > 0 ? [Math.round(spread(4 * shake)), Math.round(spread(5 * shake))] : [0, 0];
+    g.setTransform(1, 0, 0, 1, ...jolt);
     g.drawImage(backdrop, 0, 0);
     fans.forEach(drawFan);
     // A shade over the end stand, so the hoop and ball stand out
     g.globalAlpha = 0.34; R(0, 0, W, H, C.navy); g.globalAlpha = 1;
+    drawHeckler();
     // Front wall again, so the first row stands behind it
     const [, a] = P(0, 3.4, -6.5), [, b] = P(0, 0, -6.5);
     const y0 = Math.round(a), hh = H - y0;
@@ -412,7 +455,7 @@ export function makeScene(canvas, sound) {
     body();
     if (!far) { dots(); drawBall(); }
     for (const p of pops) {
-      const k = (clock - p.at) / 1.5, [x, y] = P(HOOP.x, 10, HOOP.z), yy = y - 6 - (still.matches ? 10 : 26 * ease(Math.min(1, k * 2)));
+      const k = (clock - p.at) / 1.5, [hx, hy] = P(HOOP.x, 10, HOOP.z), x = p.big ? hx - 44 : hx, y = p.big ? hy - 44 : hy, yy = y - 6 - (still.matches ? 10 : 26 * ease(Math.min(1, k * 2)));
       for (const [i, j] of [[-2, 0], [2, 0], [0, -2], [0, 2], [2, 2]]) text(p.s, x + i + 44, yy + j, C.ink, 4);
       text(p.s, x + 44, yy, p.c, 4);
     }
@@ -420,6 +463,7 @@ export function makeScene(canvas, sound) {
 
   return {
     look,
+    beat: b => { beat = b; },
     size(cssW, cssH) {
       const dpr = window.devicePixelRatio || 1;
       const px = Math.max(1, Math.round(cssH * dpr / 270));
@@ -446,10 +490,18 @@ export function makeScene(canvas, sound) {
       const aim = made ? [0, 10.2, HOOP.z] : kind === 'rim' ? [pick([-0.95, 0.95]), 10.5, HOOP.z + spread(0.4)] : [spread(1.6), 8.6, HOOP.z + 1.8];
       flight = { made, kind, aim, done }; ball.mode = 'held'; ball.hot = hot; pose('load'); setMood('hush');
     },
+    /** Drive to the basket and throw it down. */
+    dunk({ hot }, done) {
+      flight = { made: true, done }; ball.hot = hot; ball.mode = 'hand';
+      me.move = pick(['one hand', 'two hands', 'windmill']);
+      const to = [me.move === 'two hands' ? 0 : -0.7, 11];
+      Object.assign(me, { from: [me.x, me.z], to, span: clamp(Math.hypot(me.x - to[0], me.z - 11) / 26, 0.25, 0.85), done: () => { pose('soar'); ball.mode = 'held'; sound.play('jump'); setMood('hush'); } });
+      pose('run'); setMood('ask');
+    },
     /** The clock ran out: the ball just slips away. */
     drop() { ball.mode = 'loose'; ball.hot = false; flight = null; Object.assign(ball, { vx: 3 + Math.random() * 2, vy: 3, vz: 1 }); pose('lost'); setMood('groan'); },
-    pop(s, good) {
-      pops.push({ s, at: clock, c: good ? C.white : '#ffb3ab' });
+    pop(s, good, big = false) {
+      pops.push({ s, big, at: clock, c: good ? C.white : '#ffb3ab' });
       if (good && !still.matches) for (let i = 0; i < 36; i++) sparks.push({ x: spread(7), y: 11 + Math.random() * 5, z: HOOP.z, vx: spread(5), vy: 3 + Math.random() * 6, fall: 14, life: 1 + Math.random() * 0.7, c: pick(['#ffffff', '#4aa3f0', '#cfe0f5']), s: 2 });
     },
   };

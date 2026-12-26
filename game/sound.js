@@ -1,5 +1,7 @@
 // Small synthesized sounds, no audio files.
 let ctx = null, noise = null;
+/** The shared audio context, null until the first click. */
+export const audio = () => ({ ctx, noise });
 export const sound = {
   on: true,
   /** Browsers only allow audio after a click or key press, so call this from one. */
@@ -32,5 +34,6 @@ const sounds = {
   clank: () => { tone(320, 210, 0.2, 0.09); tone(510, 370, 0.14, 0.05); hiss(350, 0.9, 0.16, 0.12, 0.6); },
   tick: () => tone(880, 880, 0.05, 0.05),
   buzzer: () => { tone(155, 150, 0.7, 0.11, 'sawtooth'); tone(233, 228, 0.7, 0.06, 'square'); },
+  slam: () => { tone(90, 38, 0.35, 0.4, 'sine'); hiss(260, 0.3, 0.5, 0.005, 0.6); tone(300, 180, 0.25, 0.09); hiss(900, 2.2, 0.4, 0.2, 0.5); tone(660, 660, 0.09, 0.06, 'square', 0.1); tone(880, 880, 0.09, 0.06, 'square', 0.19); tone(1320, 1320, 0.22, 0.06, 'square', 0.28); },
   ask: () => { tone(520, 520, 0.06, 0.05); tone(780, 780, 0.09, 0.05, 'square', 0.07); },
 };

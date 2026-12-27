@@ -476,6 +476,13 @@ export function makeScene(canvas, sound) {
     step, draw,
     clock: s => { shotClock = s; },
     mood: setMood,
+    /** Calls off whatever is under way: the run, the shot and its callbacks. */
+    rest() {
+      Object.assign(me, { jump: 0, tilt: 0, spin: 0, done: null }); pose('idle');
+      ball.mode = 'hand'; ball.hot = false; flight = null;
+      Object.assign(ball, { x: me.x + 1.55, y: 2.8, z: me.z + 0.5 });
+      net = 0; rattle = 0; shake = 0; sparks.length = 0; pops = []; setMood('calm');
+    },
     /** Jog to a new spot with the ball. */
     moveTo([x, z], done) {
       const d = Math.hypot(x - me.x, z - me.z);

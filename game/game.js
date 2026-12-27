@@ -78,7 +78,7 @@ function submit(buzzer) {
   const made = !!typed && right(G.card, typed, set.strict);
   if (buzzer) sound.play('buzzer');
   if (!typed) { scene.drop(); return settle(false, typed); }
-  phase = 'shoot';
+  phase = 'shoot'; G.sent = [made, typed];
   const hot = G.streak >= 3;
   if (made && set.secs - left < set.dunk) { G.dunks += 1; scene.dunk({ hot }, () => { settle(made, typed); scene.pop('DUNK!', true, true); }); }
   else scene.shoot({ made, hot }, () => settle(made, typed));
@@ -96,20 +96,20 @@ function settle(made, typed) {
   stats();
 }
 function finish() {
-  phase = 'over'; $('end').hidden = true; scene.mood('cheer'); scene.clock('');
+  phase = 'over'; $('end').hidden = true; scene.rest(); scene.clock('');
   const record = !G.replay && G.score > best;
   if (record) best = G.score;
   bestRun = Math.max(bestRun, G.run); save();
   const missed = G.misses.map(m => ({ ...m, card: db.cards.find(c => c.id === m.id) })).filter(m => m.card);
   $('title').textContent = `${G.score} points`;
-  $('blurb').textContent = `You made ${G.made} of ${G.n} shots${G.dunks ? `, ${G.dunks} of them dunks` : ''}. Your longest streak was ${G.run}${bestRun > G.run ? `, and your record is ${bestRun}` : ''}.${record ? ' That is your best game yet.' : best ? ` Your best game is ${best}.` : ''}`;
+  $('blurb').textContent = `You made ${G.made} of ${G.n} shot${G.n === 1 ? '' : 's'}${G.dunks ? `, including ${G.dunks} dunk${G.dunks === 1 ? '' : 's'}` : ''}. Your longest streak was ${G.run}${bestRun > G.run ? `, and your record is ${bestRun}` : ''}.${record ? ' That is your best game yet.' : best ? ` Your best game is ${best}.` : ''}`;
   $('misses').replaceChildren(...missed.map(({ card, typed }) => {
     const li = document.createElement('li'), a = document.createElement('strong'), s = document.createElement('span');
     s.textContent = card.q; a.textContent = answerOf(card); li.append(s, a);
     if (typed) { const t = document.createElement('em'); t.textContent = `You typed: ${typed}`; li.append(t); }
     return li;
   }));
-  $('go').textContent = 'Play again'; $('again').hidden = !missed.length; $('pickrow').hidden = false;
+  $('go').textContent = 'Play again'; $('again').hidden = !missed.length; $('home').hidden = false; $('pickrow').hidden = false;
   $('q').textContent = 'Final buzzer'; $('q').className = 'soft'; $('verdict').textContent = ''; box.value = ''; box.placeholder = '';
   $('cover').hidden = false; $('cover').scrollTop = 0; $('go').focus({ preventScroll: true });
   G.over = true;
@@ -129,7 +129,8 @@ function stats() {
   $('best').textContent = Math.max(bestRun, G?.run || 0) ? `Best streak ${Math.max(bestRun, G?.run || 0)}` : '';
 }
 
-const paused = () => document.hidden || $('tune').open;
+// Once a game is over, the court behind the final score holds still.
+const paused = () => document.hidden || $('tune').open || phase === 'over';
 function tick(dt) {
   const quick = phase === 'shoot' || phase === 'walk' ? set.pace / 100 : 1;
   if (phase === 'ask') {
@@ -169,7 +170,9 @@ $('stage').addEventListener('pointerdown', e => { if ($('cover').hidden) { e.pre
 
 $('end').addEventListener('click', () => {
   // A question still on the clock doesn't count against you.
-  if (phase !== 'show' && phase !== 'over') G.n -= 1;
+  // One already answered does, even if the shot is still on its way.
+  if (phase === 'shoot') settle(...G.sent);
+  else if (phase !== 'show') G.n -= 1;
   finish();
 });
 $('go').addEventListener('click', () => start());

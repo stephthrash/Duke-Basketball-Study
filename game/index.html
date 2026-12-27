@@ -50,7 +50,7 @@ form{position:relative}
 select{width:100%;height:46px;border:3px solid #fff;background:var(--navy);padding:0 10px}
 .go{background:#ff7a2f;color:#0a1030;border:4px solid #fff;font-size:29px;min-height:54px;padding:0 26px}.go:hover{background:#ff9a5c}.go:disabled{opacity:.5}
 .plain{border:3px solid #fff;background:var(--navy)}.plain:hover{background:var(--deep)}
-.row{display:flex;flex-wrap:wrap;gap:12px}.row .plain{min-height:54px}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row .plain{min-height:54px}#home{display:flex;align-items:center;padding:0 14px;color:#fff;text-decoration:none}
 #misses{list-style:none;margin:16px 0 0;padding:0}#misses li{display:grid;padding:9px 0;border-top:2px solid #4a8bc6;font-size:22px}#misses strong{font-weight:400;color:#ffd0ad}#misses em{font-style:normal;color:var(--ice);font-size:20px}
 #tune{border:5px solid #fff;background:var(--navy);color:#fff;width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);margin:12px 12px 12px auto;padding:18px 20px 20px;overflow:auto}
 #tune::backdrop{background:#01133d99}
@@ -95,7 +95,7 @@ input[type=checkbox]{width:26px;height:26px;accent-color:#ff7a2f}
   <h1 id="title">Cameron shootout</h1>
   <p id="blurb">Type the answer and press Enter to shoot. Easier questions are twos, harder ones are threes. Get one right in under 4 seconds and you dunk it. Play as long as you like.</p>
   <div id="pickrow"><label>Teammate <select id="pickwho"></select></label><label>Topic <select id="pick"></select></label><p id="covers" role="status"></p></div>
-  <div class="row"><button id="go" class="go" disabled>Tip off</button><button id="again" class="plain" hidden>Replay my misses</button></div>
+  <div class="row"><button id="go" class="go" disabled>Tip off</button><button id="again" class="plain" hidden>Replay my misses</button><a id="home" class="plain" href="#home" hidden>Return to home</a></div>
   <ul id="misses"></ul>
  </div></div>
  <div class="tools"><a href="#home">Study site</a><button id="end" hidden>End game</button><button id="mute">Sound on</button><button id="open">Adjust</button></div>

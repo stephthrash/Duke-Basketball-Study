@@ -75,6 +75,7 @@
 {"id": "ig-arnold", "title": "Nick Arnold, Instagram", "group": "Player pages", "owners": ["mj"], "note": "Needs notes from the account."},
 {"id": "linkedin", "title": "Player LinkedIn pages", "group": "Player pages", "owners": ["erick", "christian", "stephen"], "note": "Two profiles are confirmed. The rest are on the To confirm page."},
 {"id": "crazies", "title": "Crazies cheers and etiquette", "group": "Cameron and K-Ville", "owners": ["emilys"]},
+{"id": "camaddr", "title": "Cameron Indoor address", "group": "Cameron and K-Ville", "owners": ["stephen", "emilys"]},
 {"id": "cameron", "title": "Cameron Indoor Stadium", "group": "Cameron and K-Ville", "owners": ["emilys"]},
 {"id": "kville", "title": "K-Ville and tenting", "group": "Cameron and K-Ville", "owners": ["alvaro"]},
 {"id": "misc", "title": "Duke history and everything else", "group": "Cameron and K-Ville", "owners": ["alvaro"]}

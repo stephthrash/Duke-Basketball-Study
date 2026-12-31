@@ -15,6 +15,7 @@
 {"id": "siue", "title": "vs. SIUE", "group": "Games", "owners": ["christian"]},
 {"id": "illinois", "title": "vs. Illinois", "group": "Games", "owners": ["bryce"]},
 {"id": "wsu", "title": "vs. Washington State", "group": "Games", "owners": ["stephen"]},
+{"id": "wsup", "title": "Washington State, player by player", "group": "Games", "owners": ["stephen"]},
 {"id": "uconn", "title": "vs. UConn", "group": "Games", "owners": ["georgia"]},
 {"id": "florida", "title": "at Florida", "group": "Games", "owners": [], "note": "The study guide has nobody assigned to this game."},
 {"id": "harvard", "title": "vs. Harvard", "group": "Games", "owners": ["mj"]},

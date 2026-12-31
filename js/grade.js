@@ -83,7 +83,7 @@ export function wrongFor(card, n = 5) {
     if (names.length === 2) return shuffle([name, ...names].flatMap(x => [`${x}, ${total}${unit}`, `${x}, ${other}${unit}`]).filter(x => x !== card.a)).slice(0, n);
   }
   const right = new Set([card.a, ...(card.alt || [])]);
-  let list = shuffle([...new Set(known)]);
+  let list = shuffle([...new Set(known)].filter(x => !right.has(x)));
   const at = firstNumber(card.a);
   // From a big pool of real answers, favour the closest ones.
   if (known === pool && !Number.isNaN(at) && !/[A-Z]/.test(card.a)) {
@@ -195,6 +195,8 @@ function checkParts(parts, typed, answer) {
 /** One typed answer against one card (not a list card). */
 export function check(card, typed) {
   if (!String(typed).trim()) return { ok: false, blank: true };
+  // Shooting lines: 7-9, 7/9, 7 for 9 and 7 out of 9 all mean 7 of 9.
+  if (/^\d+ of \d+$/.test(card.a)) typed = String(typed).trim().replace(/^(\d+)\s*(?:-|\/|–|for|out of|of)\s*(\d+)$/i, '$1 of $2');
   const all = [card.a, ...(card.alt || [])];
   const flat = t => JSON.stringify(parse(t));
   const exact = all.map(flat).includes(flat(typed));

@@ -45,6 +45,7 @@ By hand: `data/cards.json` holds one card per line.
 | `live` | `1` if it changes after each game. |
 | `src` | Key in `data/sources.json`. |
 | `note` | Shown with the answer. |
+| `asof` | On a `live` card, the date it was last checked, if older than the date in `js/ui.js`. |
 | `confirm` | Why it needs a check. Shows as a warning while studying and on the To confirm page. Match skips these cards. |
 
 ## After each game

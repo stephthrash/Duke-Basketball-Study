@@ -23,7 +23,7 @@
 {"id": "campbell", "title": "vs. Campbell", "group": "Games", "owners": ["joanie"]},
 {"id": "grambling", "title": "vs. Grambling State", "group": "Games", "owners": ["carson"]},
 {"id": "ttu", "title": "vs. Texas Tech", "group": "Games", "owners": ["mj"]},
-{"id": "gt", "title": "at Georgia Tech, December 30", "group": "Games", "owners": ["alvaro"], "note": "Not played yet. Add the box score after December 30."},
+{"id": "gt", "title": "at Georgia Tech", "group": "Games", "owners": ["alvaro"]},
 {"id": "cal", "title": "vs. California, January 2", "group": "Games", "owners": ["emilio"], "note": "Not played yet. Add the box score after January 2."},
 {"id": "cuse", "title": "at Syracuse, January 5", "group": "Games", "owners": ["emilio"], "note": "Played the night before the test."},
 {"id": "sched", "title": "ACC schedule and UNC games", "group": "Games", "owners": ["emilys"]},

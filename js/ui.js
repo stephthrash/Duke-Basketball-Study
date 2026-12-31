@@ -38,7 +38,7 @@ export function answerHtml(card) {
   return `<div class="big${card.a.length > 70 ? ' long' : ''}">${esc(card.a)}</div>`;
 }
 
-export const asOf = card => (card.live ? 'As of December 24.' : '');
+export const asOf = card => (card.live ? `As of ${card.asof || 'December 31'}.` : '');
 
 export const nothing = why => `<section class="stage"><h1>No cards here</h1><p class="lead">${why}</p><a class="btn" href="#home">Change what you’re studying</a></section>`;
 

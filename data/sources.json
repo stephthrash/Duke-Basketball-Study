@@ -393,5 +393,17 @@
  "chron27": {
   "name": "The Chronicle, 2026-27 tenting rules",
   "url": "https://dukechronicle.com/article/duke-university-student-government-tenting-kville-rules-multicultural-religious-leaders-council-20261112"
+ },
+ "box-gt": {
+  "name": "GoDuke box score, Georgia Tech",
+  "url": "https://goduke.com/sports/mens-basketball/stats/2026-27/georgia-tech/boxscore/25803"
+ },
+ "gtrec": {
+  "name": "GoDuke, Georgia Tech recap",
+  "url": "https://goduke.com/news/2026/12/30/mens-basketball-boumtje-boumtje-scores-career-high-28-no-6-duke-opens-acc-slate-with-80-60-win-at-georgia-tech"
+ },
+ "espnrank": {
+  "name": "ESPN rankings, week of December 28",
+  "url": "https://www.espn.com/mens-college-basketball/rankings"
  }
 }

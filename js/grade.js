@@ -174,7 +174,9 @@ function checkParts(parts, typed, answer) {
   const used = new Set();
   const has = part => {
     const p = parse(part);
-    const at = p.nums.map(n => nums.findIndex(x => sameNumber(x, n, part)));
+    const at = [];
+    // Each number typed counts once, so 0-1 can't pass for 0-0.
+    for (const n of p.nums) at.push(nums.findIndex((x, i) => !at.includes(i) && sameNumber(x, n, part)));
     const hit = p.words.filter(w => t.words.some(x => same(x, w)));
     if (at.includes(-1) || (p.words.length && size(hit) < size(p.words) / 2 && !(p.nums.length && hit.length))) return false;
     at.sort((x, y) => y - x).forEach(i => nums.splice(i, 1));
